@@ -31,6 +31,9 @@ Voiceover: give each scene a "vo" line (what the narrator says during that scene
 Generate one audio file per line (Higgsfield seed_audio, see PLAN.md) and save them as vo/01.mp3, vo/02.mp3 ... in
 scene order (scenes without "vo" have no file). With --vo-dir each scene lasts at least as long as its line plus
 a short pause, and the voice is mixed in at full volume with any music ducked underneath.
+Higgsfield voice (default, voice "Holden"): generate the lines on Higgsfield, measure them there, then render here with
+--vo-durs 6.42,6.02,... (the lengths after speeding up) and mix the voice in on Higgsfield with the printed VO_OFFSETS_MS;
+see "Daily motion reel" in PLAN.md for the exact steps.
 Music: only royalty-free / licensed tracks. --music-dir picks a track by date from that folder (mp3/m4a/wav).
 Without music the video has a silent audio track; add a sound in the TikTok / Instagram app if you like.
 --preview writes 6 still frames next to the MP4 instead of the full video (fast check of the layout).
@@ -239,9 +242,14 @@ def audio_len(f):
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True)
     return float(r.stdout.strip())
 
-def vo_files(spec, vo_dir):
-    """{scene index: (file, seconds)} for scenes with a "vo" line, files numbered 01, 02 ... in scene order."""
+def vo_files(spec, vo_dir, durs=None):
+    """{scene index: (file, seconds)} for scenes with a "vo" line, files numbered 01, 02 ... in scene order.
+    With durs (seconds per line, e.g. measured on Higgsfield) the timing is built without files: (None, seconds)."""
     out, k = {}, 0
+    if durs:
+        idx = [i for i, s in enumerate(spec["scenes"]) if s.get("vo")]
+        if len(idx) != len(durs): sys.exit(f"--vo-durs has {len(durs)} values but {len(idx)} scenes have a vo line")
+        return {i: (None, d) for i, d in zip(idx, durs)}
     if not vo_dir: return out
     for i, s in enumerate(spec["scenes"]):
         if not s.get("vo"): continue
@@ -277,10 +285,16 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec"); ap.add_argument("out")
     ap.add_argument("--music"); ap.add_argument("--music-dir"); ap.add_argument("--vo-dir"); ap.add_argument("--preview", action="store_true")
+    ap.add_argument("--vo-durs", help="comma-separated voice line lengths in seconds (voice mixed in later, e.g. on Higgsfield); "
+                    "renders the video with a silent track and prints VO_OFFSETS_MS for the mix")
     a = ap.parse_args()
     spec = json.load(open(a.spec)); out = os.path.abspath(a.out)
-    vo = vo_files(spec, a.vo_dir)
+    durs = [float(x) for x in a.vo_durs.split(",")] if a.vo_durs else None
+    vo = vo_files(spec, a.vo_dir, durs)
     doc, total = build(spec, vo)
+    if durs:
+        print("VO_OFFSETS_MS: " + " ".join(str(int((spec["_starts"][i] + VO_LEAD) * 1000)) for i in sorted(vo)))
+        print(f"TOTAL_S: {total:.3f}")
     page_path = out + ".html"; open(page_path, "w").write(doc)
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1080, "height": 1920})
@@ -294,7 +308,7 @@ async def main():
         n = int(round(total * FPS))
         music = pick_music(a)
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-"]
-        if vo:
+        if vo and not durs:
             ins, fc, labs, k = [], [], [], 1
             for i, (f, _) in sorted(vo.items()):
                 ms = int((spec["_starts"][i] + VO_LEAD) * 1000)
@@ -320,7 +334,7 @@ async def main():
         ff.stdin.close(); ff.wait(); await b.close()
     os.remove(page_path)
     if ff.returncode: sys.exit("ffmpeg failed")
-    print(f"{out}  ({total:.1f} s, {n} frames{', voiceover' if vo else ''}{', music: ' + os.path.basename(music) if music else ('' if vo else ', silent')})")
+    print(f"{out}  ({total:.1f} s, {n} frames{', voiceover' if vo and not durs else ''}{', music: ' + os.path.basename(music) if music else ('' if vo and not durs else ', silent')})")
 
 if __name__ == "__main__":
     asyncio.run(main())

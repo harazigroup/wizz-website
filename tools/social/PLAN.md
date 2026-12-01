@@ -47,10 +47,25 @@ A 25–40 s animated explainer, rendered with `tools/social/motion.py` (format a
 reference reel: light background, logo header with a red progress line, words that build in, numbers that count up,
 small animated illustrations, logo outro. **Always with a voiceover** (reels are never posted silent); music only if a
 licensed track is in `tools/social/music/` (it plays quietly under the voice).
-- Voiceover: give every scene a `"vo"` line (1–2 short sentences, ~2.5 words per second, friendly and confident), then
-  `python3 tools/social/voice.py reel.json out/vo` and render with `--vo-dir out/vo`. Default voice am_michael (US male).
-  Write prices so they read well ("1,199 ringgit"), say "the provider decides" wherever banks, Stripe, marketplaces
-  or visas come up, and never say anything the screen or the website doesn't support. Aim for 30–45 s in total.
+- Voiceover = **the words on screen, read aloud**. Each scene's `"vo"` reads that scene's visible text in order
+  (heading, then caption/chips/checklist items), nothing added or left out. Only allowed changes: "&" → "and",
+  "+" → "plus", "RM 1,199" → "1,199 ringgit", phone numbers spaced out for reading. Keep on-screen text short so the
+  reel stays 35–50 s.
+- Voice: Higgsfield preset **Holden** (voice_id 3c9d6053-6334-592c-8997-4e325286af3f), model seed_audio, mp3, 44100 Hz,
+  speech_rate 8, use_unlim false (~0.6 credits a line). Steps:
+  1. generate_audio_batch, one item per vo line (max 6 at a time), jobs_wait until done.
+  2. Higgsfield sandbox_exec: download the result URLs into reel/vo/01.wav … (trim silence: silenceremove start+end),
+     print each length with ffprobe.
+  3. Here: `motion.py reel.json out/<name>-video.mp4 --vo-durs <length/1.12 for each line, comma-separated>`
+     (the voice is sped up 1.12× in the mix). It prints VO_OFFSETS_MS. Check `--preview` frames first.
+  4. Force-push the video as `video-only.mp4` to the `reels` branch (raw.githubusercontent.com URL).
+  5. media_upload a filename for the final MP4, then in ONE sandbox_exec: curl the video, mix
+     `[k:a]atempo=1.12,aresample=44100,aformat=channel_layouts=stereo,adelay=<offset>|<offset>` for each line,
+     `amix=inputs=N:normalize=0,apad,atrim=0:<total>,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo`,
+     `-c:v copy -c:a aac -b:a 160k -movflags +faststart`, check mean volume (≈ -16 to -20 dB), then PUT to the upload
+     URL with headers Content-Type: video/mp4 and If-None-Match: *; media_confirm type video. The read URL
+     (d2ol7oe51mr4n9.cloudfront.net/…) is the finished reel.
+  - Fallback only if Higgsfield fails: `voice.py reel.json out/vo` (offline voice) and `--vo-dir out/vo`.
 - **Monday & Wednesday:** same topic as that day's blog post and carousel (last "Used topics" entry dated today).
 - **Other days**, rotate by weekday:
   - Tuesday: one service explained (formation, banking applications, marketplaces, FBA prep, attestation, visas offered).
