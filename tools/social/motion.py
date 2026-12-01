@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wizz motion reels: animated explainer videos (1080x1920, 30 fps, MP4) from a short JSON script.
 
-Usage:  python3 tools/social/motion.py reel.json out.mp4 [--music track.mp3 | --music-dir tools/social/music] [--preview]
+Usage:  python3 tools/social/motion.py reel.json out.mp4 [--vo-dir vo/] [--music track.mp3 | --music-dir tools/social/music] [--preview]
 
 Style: light background, Wizz logo + "WIZZ.COM.MY" header with a red progress line, big bold headings that
 build word by word, numbers that count up, small animated illustrations, and a logo outro. Text stays in the
@@ -27,6 +27,10 @@ Art: "doc" (company documents), "cards" (bank cards / payments), "route" (3-stop
 <r>…</r> = red text. Keep the same compliance rules as carousels (tools/social/PLAN.md): no guarantees,
 no invented numbers, prices only from tools/catalog.py.
 
+Voiceover: give each scene a "vo" line (what the narrator says during that scene, about 2.5 words per second).
+Generate one audio file per line (Higgsfield seed_audio, see PLAN.md) and save them as vo/01.mp3, vo/02.mp3 ... in
+scene order (scenes without "vo" have no file). With --vo-dir each scene lasts at least as long as its line plus
+a short pause, and the voice is mixed in at full volume with any music ducked underneath.
 Music: only royalty-free / licensed tracks. --music-dir picks a track by date from that folder (mp3/m4a/wav).
 Without music the video has a silent audio track; add a sound in the TikTok / Instagram app if you like.
 --preview writes 6 still frames next to the MP4 instead of the full video (fast check of the layout).
@@ -229,13 +233,34 @@ function render(t){
       }}}}
 """
 
-def build(spec):
-    scenes, t, parts = spec["scenes"], 0.0, []
-    for s in scenes:
+VO_LEAD, VO_TAIL = 0.35, 0.45
+
+def audio_len(f):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True)
+    return float(r.stdout.strip())
+
+def vo_files(spec, vo_dir):
+    """{scene index: (file, seconds)} for scenes with a "vo" line, files numbered 01, 02 ... in scene order."""
+    out, k = {}, 0
+    if not vo_dir: return out
+    for i, s in enumerate(spec["scenes"]):
+        if not s.get("vo"): continue
+        k += 1
+        f = next((f for f in (os.path.join(vo_dir, f"{k:02d}.{e}") for e in ("mp3", "wav", "m4a", "ogg")) if os.path.exists(f)), None)
+        if not f: sys.exit(f"Missing voiceover file {k:02d}.mp3 in {vo_dir} for scene {i+1}: {s['vo']!r}")
+        out[i] = (f, audio_len(f))
+    return out
+
+def build(spec, vo=None):
+    scenes, t, parts, starts = spec["scenes"], 0.0, [], []
+    for i, s in enumerate(scenes):
         body, d = scene_html(s)
         d = float(s.get("duration", d))
+        if vo and i in vo: d = max(d, VO_LEAD + vo[i][1] + VO_TAIL)
+        starts.append(t)
         parts.append(f'<div class="sc" data-s="{t:.3f}" data-d="{d:.3f}">{body}</div>')
         t += d
+    spec["_starts"] = starts
     doc = (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="dots"></div>'
            f'<div class="hd"><svg viewBox="330 428 420 204">{LOGO}</svg><span>WIZZ.COM.MY</span></div><div class="bar"><i></i></div>'
            f'{"".join(parts)}<script>{JS}</script></body></html>')
@@ -251,10 +276,11 @@ def pick_music(a):
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec"); ap.add_argument("out")
-    ap.add_argument("--music"); ap.add_argument("--music-dir"); ap.add_argument("--preview", action="store_true")
+    ap.add_argument("--music"); ap.add_argument("--music-dir"); ap.add_argument("--vo-dir"); ap.add_argument("--preview", action="store_true")
     a = ap.parse_args()
     spec = json.load(open(a.spec)); out = os.path.abspath(a.out)
-    doc, total = build(spec)
+    vo = vo_files(spec, a.vo_dir)
+    doc, total = build(spec, vo)
     page_path = out + ".html"; open(page_path, "w").write(doc)
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1080, "height": 1920})
@@ -268,7 +294,20 @@ async def main():
         n = int(round(total * FPS))
         music = pick_music(a)
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-"]
-        if music:
+        if vo:
+            ins, fc, labs, k = [], [], [], 1
+            for i, (f, _) in sorted(vo.items()):
+                ms = int((spec["_starts"][i] + VO_LEAD) * 1000)
+                ins += ["-i", f]; fc.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={ms}|{ms}[v{k}]"); labs.append(f"[v{k}]"); k += 1
+            fc.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0,apad,atrim=0:{total:.3f},volume=1.0[voice]")
+            if music:
+                ins += ["-i", music]
+                fc.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.5,afade=t=out:st={max(total-1.5,0):.3f}:d=1.5,volume=0.16[bg]")
+                fc.append("[voice][bg]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[aout]")
+            else:
+                fc.append("[voice]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[aout]")
+            cmd += ins + ["-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[aout]"]
+        elif music:
             cmd += ["-i", music, "-filter_complex", f"[1:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.5,afade=t=out:st={max(total-1.5,0):.3f}:d=1.5,volume=0.8[aout]", "-map", "0:v", "-map", "[aout]"]
         else:
             cmd += ["-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=r=44100:cl=stereo", "-map", "0:v", "-map", "1:a"]
@@ -281,7 +320,7 @@ async def main():
         ff.stdin.close(); ff.wait(); await b.close()
     os.remove(page_path)
     if ff.returncode: sys.exit("ffmpeg failed")
-    print(f"{out}  ({total:.1f} s, {n} frames{', music: ' + os.path.basename(music) if music else ', silent'})")
+    print(f"{out}  ({total:.1f} s, {n} frames{', voiceover' if vo else ''}{', music: ' + os.path.basename(music) if music else ('' if vo else ', silent')})")
 
 if __name__ == "__main__":
     asyncio.run(main())

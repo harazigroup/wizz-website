@@ -42,10 +42,15 @@ On Fridays, also write 2 talking-video scripts for Arkan for the coming week (30
 Posting times (Malaysia time, GMT+8): 20:30 by default; 12:00–13:00 also works. Gulf audience: 21:00–23:00 MYT.
 
 
-## Daily motion reel (every day, 11:00 MYT task)
+## Daily motion reel (every day, 10:37 MYT task)
 A 25–40 s animated explainer, rendered with `tools/social/motion.py` (format at the top of that file) in the same style as the
 reference reel: light background, logo header with a red progress line, words that build in, numbers that count up,
-small animated illustrations, logo outro. Silent unless a licensed track is in `tools/social/music/`.
+small animated illustrations, logo outro. **Always with a voiceover** (reels are never posted silent); music only if a
+licensed track is in `tools/social/music/` (it plays quietly under the voice).
+- Voiceover: give every scene a `"vo"` line (1–2 short sentences, ~2.5 words per second, friendly and confident), then
+  `python3 tools/social/voice.py reel.json out/vo` and render with `--vo-dir out/vo`. Default voice am_michael (US male).
+  Write prices so they read well ("1,199 ringgit"), say "the provider decides" wherever banks, Stripe, marketplaces
+  or visas come up, and never say anything the screen or the website doesn't support. Aim for 30–45 s in total.
 - **Monday & Wednesday:** same topic as that day's blog post and carousel (last "Used topics" entry dated today).
 - **Other days**, rotate by weekday:
   - Tuesday: one service explained (formation, banking applications, marketplaces, FBA prep, attestation, visas offered).
