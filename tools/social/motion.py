@@ -123,7 +123,7 @@ def scene_html(s):
         ebs = "".join(eyebrow(e, 0.15 + i * 0.25) for i, e in enumerate(s.get("eyebrow", [])))
         grey = set(s.get("grey", []))
         words = "".join(f'<span class="w{" g" if i in grey else ""}" {a("word", 0.7 + i * 0.45, 0.55)}>{rich(w)}</span>' for i, w in enumerate(s["words"]))
-        return f'<div class="ebs">{ebs}</div><h1 class="hero">{words}</h1>' + (f'<p class="lede" {a("up", 0.9 + len(s["words"]) * 0.45, 0.6)}>{rich(s["sub"])}</p>' if s.get("sub") else ""), DUR["intro"] + 0.2 * max(0, len(s["words"]) - 3)
+        return f'<div class="ebs">{ebs}</div><h1 class="hero" style="font-size:{min(184, int(900 / (0.72 * max(len(w) for w in s['words']))))}px">{words}</h1>' + (f'<p class="lede" {a("up", 0.9 + len(s["words"]) * 0.45, 0.6)}>{rich(s["sub"])}</p>' if s.get("sub") else ""), DUR["intro"] + 0.2 * max(0, len(s["words"]) - 3)
     if k == "stat":
         g = s.get("groups", [])
         box = "".join(f'<div class="grp" {a("up", 1.2 + i * 0.55, 0.5)}><b>{rich(x["title"])}</b>{chips(x.get("chips", []), 1.4 + i * 0.55, True)}</div>' for i, x in enumerate(g))
@@ -166,46 +166,46 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:Plex,sans-serif;col
 .dots{{position:absolute;inset:0;background-image:radial-gradient(#C9CFD6 1.6px,transparent 1.8px);background-size:30px 30px;
  -webkit-mask-image:radial-gradient(900px 700px at 55% 70%,rgba(0,0,0,.55),transparent 70%);opacity:.7}}
 .hd{{position:absolute;left:84px;right:84px;top:86px;display:flex;justify-content:space-between;align-items:flex-end}}
-.hd svg{{height:58px;color:#1F2328}} .hd span{{font-family:PlexMono;font-size:25px;letter-spacing:5px;color:#3E454D}}
+.hd svg{{height:58px;color:#1F2328}} .hd span{{font-family:PlexMono;font-size:30px;letter-spacing:6px;color:#3E454D}}
 .bar{{position:absolute;left:84px;right:84px;top:166px;height:5px;background:#D5DAE0;border-radius:3px}}
 .bar i{{position:absolute;left:0;top:0;bottom:0;background:#E01B22;border-radius:3px;width:0}}
 .sc{{position:absolute;left:84px;right:84px;top:300px;display:none}}
 .red{{color:#E01B22}}
-.eb{{font-family:PlexMono;font-size:27px;letter-spacing:5px;text-transform:uppercase;color:#3E454D;display:flex;align-items:center;gap:16px;margin-bottom:14px}}
-.eb i{{width:12px;height:12px;border-radius:50%;background:#E01B22;display:inline-block}}
+.eb{{font-family:PlexMono;font-size:31px;letter-spacing:6px;text-transform:uppercase;color:#3E454D;display:flex;align-items:center;gap:16px;margin-bottom:14px}}
+.eb i{{width:14px;height:14px;border-radius:50%;background:#E01B22;display:inline-block}}
 .ebs{{margin-bottom:40px}} .ebs .eb:nth-child(2){{margin-left:30px}}
-.hero{{font-family:Archivo;font-weight:900;font-size:176px;line-height:.98;letter-spacing:-3px;display:flex;flex-direction:column}}
-.hero .w{{display:block}} .hero .g{{color:#5E6670}}
-.lede{{font-size:40px;line-height:1.35;color:#3E454D;margin-top:30px;max-width:860px}}
-h2{{font-family:Archivo;font-weight:900;font-size:104px;line-height:1.0;letter-spacing:-1.5px;margin-bottom:44px;max-width:900px}}
-.kick{{font-family:PlexMono;font-size:27px;letter-spacing:4px;text-transform:uppercase;color:#E01B22;margin-bottom:22px}}
+.hero{{font-family:Archivo;font-weight:900;font-stretch:115%;font-size:184px;line-height:1.0;letter-spacing:-2px;display:flex;flex-direction:column}}
+.hero .w{{display:block;width:max-content;white-space:nowrap}} .hero .g{{color:#5E6670}}
+.lede{{font-size:44px;line-height:1.35;color:#3E454D;margin-top:30px;max-width:860px}}
+h2{{font-family:Archivo;font-weight:900;font-stretch:118%;font-size:120px;line-height:1.0;letter-spacing:-1px;margin-bottom:50px;max-width:912px}}
+.kick{{font-family:PlexMono;font-size:36px;letter-spacing:5px;text-transform:uppercase;color:#E01B22;margin-bottom:22px}}
 .stat{{display:flex;align-items:center;gap:30px;margin:6px 0 40px}}
-.stat .big{{font-family:Archivo;font-weight:900;font-size:230px;line-height:.85;color:#E01B22;letter-spacing:-6px}}
-.stat.sm .big{{font-size:200px}} .stat.long{{flex-direction:column;align-items:flex-start;gap:10px}} .stat.long .big{{font-size:190px}} .stat.long .sl{{flex-direction:row;gap:18px}}
-.sl{{display:flex;flex-direction:column}} .sl b{{font-family:Archivo;font-weight:800;font-size:72px;line-height:1}} .sl em{{font-family:Archivo;font-weight:800;font-style:normal;font-size:64px;line-height:1.05;color:#8A929B}}
-.grps{{display:flex;flex-direction:column;gap:20px}}
-.grp{{background:rgba(255,255,255,.92);border:2px solid #E3E7EB;border-radius:18px;padding:26px 30px;box-shadow:0 10px 30px rgba(31,35,40,.06)}}
-.grp b{{font-family:Archivo;font-weight:800;font-size:40px;display:block;margin-bottom:14px}}
+.stat .big{{font-family:Archivo;font-weight:900;font-stretch:112%;font-size:290px;line-height:.85;color:#E01B22;letter-spacing:-6px}}
+.stat.sm .big{{font-size:240px}} .stat.long{{flex-direction:column;align-items:flex-start;gap:18px}} .stat.long .big{{font-size:172px;font-stretch:108%;white-space:nowrap;letter-spacing:-4px}} .stat.long .sl{{flex-direction:row;flex-wrap:wrap;gap:0 20px}} .stat.long .sl b,.stat.long .sl em{{font-size:56px}}
+.sl{{display:flex;flex-direction:column}} .sl b{{font-family:Archivo;font-weight:900;font-stretch:115%;font-size:90px;line-height:1}} .sl em{{font-family:Archivo;font-weight:900;font-stretch:115%;font-style:normal;font-size:82px;line-height:1.05;color:#8A929B}}
+.grps{{display:flex;flex-direction:column;gap:26px}}
+.grp{{background:rgba(255,255,255,.95);border:2px solid #E3E7EB;border-radius:20px;padding:30px 36px;box-shadow:0 10px 30px rgba(31,35,40,.06)}}
+.grp b{{font-family:Archivo;font-weight:900;font-stretch:115%;font-size:50px;display:block;margin-bottom:18px}}
 .chips{{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 26px}}
-.chip{{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid #E3E7EB;border-radius:40px;padding:12px 24px;font-weight:600;font-size:30px}}
+.chip{{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid #E3E7EB;border-radius:40px;padding:14px 28px;font-weight:600;font-size:36px}}
 .chip i{{width:10px;height:10px;border-radius:50%;background:#E01B22}}
-.chip.dk{{background:#1F2328;color:#fff;border-color:#1F2328;border-radius:8px;padding:6px 14px;font-family:PlexMono;font-size:27px}}
+.chip.dk{{background:#1F2328;color:#fff;border-color:#1F2328;border-radius:10px;padding:8px 18px;font-family:PlexMono;font-size:36px}}
 .grp .chips{{margin:0}}
-.card{{background:#fff;border:2px solid #E3E7EB;border-radius:26px;box-shadow:0 18px 40px rgba(31,35,40,.08);margin-bottom:34px}}
+.card{{background:#fff;border:2px solid #E3E7EB;border-radius:30px;box-shadow:0 24px 50px rgba(31,35,40,.09);margin-bottom:44px;padding:40px 0}}
 .art{{display:block;width:100%;height:auto}}
 .sv-b{{font-family:PlexMono;font-size:24px;font-weight:600;fill:#1F2328;letter-spacing:2px}} .sv-s{{font-family:Plex;font-size:22px;fill:#5E6670}}
-.cap{{font-size:36px;line-height:1.4;color:#3E454D;max-width:880px}}
-.lis{{display:flex;flex-direction:column;gap:34px}}
-.li{{display:flex;gap:26px;align-items:flex-start;font-family:Archivo;font-weight:700;font-size:46px;line-height:1.2}}
-.ck{{flex:0 0 64px;height:64px;border-radius:50%;background:#E01B22;display:flex;align-items:center;justify-content:center}} .ck svg{{width:40px}}
+.cap{{font-size:43px;line-height:1.4;color:#3E454D;max-width:900px}}
+.lis{{display:flex;flex-direction:column;gap:44px}}
+.li{{display:flex;gap:32px;align-items:flex-start;font-family:Archivo;font-weight:600;font-stretch:105%;font-size:52px;line-height:1.22;max-width:860px}}
+.ck{{flex:0 0 78px;height:78px;border-radius:50%;background:#E01B22;display:flex;align-items:center;justify-content:center}} .ck svg{{width:46px}}
 .out{{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:120px}}
-.olog svg{{width:560px;color:#1F2328}}
-.osub{{font-family:PlexMono;font-size:27px;letter-spacing:6px;color:#3E454D;margin:26px 0 60px;display:flex;align-items:center;gap:14px}}
+.olog svg{{width:680px;color:#1F2328}}
+.osub{{font-family:PlexMono;font-size:32px;letter-spacing:8px;color:#3E454D;margin:34px 0 80px;display:flex;align-items:center;gap:14px}}
 .osub i{{width:12px;height:12px;border-radius:50%;background:#E01B22}}
-.otag{{font-family:Archivo;font-weight:800;font-size:56px;line-height:1.15}}
-.obtn{{margin-top:70px;background:#1F2328;color:#fff;border-radius:14px;padding:30px 54px;font-weight:600;font-size:40px;display:flex;align-items:center;gap:18px}}
+.otag{{font-family:Archivo;font-weight:900;font-stretch:112%;font-size:66px;line-height:1.12}}
+.obtn{{margin-top:80px;background:#1F2328;color:#fff;border-radius:18px;padding:32px 56px;font-family:Archivo;font-weight:800;font-stretch:105%;font-size:46px;display:flex;align-items:center;gap:18px}}
 .obtn i{{width:14px;height:14px;border-radius:50%;background:#E01B22}}
-.ourl{{margin-top:40px;font-family:PlexMono;font-size:40px;letter-spacing:4px}}
+.ourl{{margin-top:48px;font-family:PlexMono;font-size:54px;letter-spacing:5px}}
 [data-a="grow"]{{transform-box:fill-box;transform-origin:left center}}
 [data-a="pop"],[data-a="rise"],[data-a="slidel"],[data-a="slider"]{{transform-box:fill-box;transform-origin:center}}
 """
