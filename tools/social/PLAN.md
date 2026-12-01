@@ -30,13 +30,6 @@ On Monday and Wednesday one topic becomes:
 3. **Captions** for Instagram and TikTok.
 4. If a Postiz key is saved (admin page → Settings), the carousel is **scheduled** on Instagram and TikTok for 20:30 Malaysia time.
    Otherwise the slides and captions are sent to the owner to post by hand.
-5. A **reel** (vertical video) from the same carousel, for the owner's n8n workflow:
-   - `python3 tools/social/carousel.py spec.json reel_slides --reel` (same spec; hides "Swipe" and the page counter),
-     then `python3 tools/social/reel.py reel_slides <name>-reel.mp4 --name <name>` (15–25 s, 1080×1920, H.264, silent audio track).
-   - Send the MP4 and its caption to the owner. The owner drops it into the Google Drive folder that the n8n
-     "Social Media Automation" workflow watches; n8n uploads it to Postiz and schedules the reel.
-   - Do not post the reel through Postiz yourself (n8n does it), so nothing is posted twice.
-   - Check one frame of the reel before sending (text readable, nothing cut off).
 On Fridays, also write 2 talking-video scripts for Arkan for the coming week (30–60 s each).
 
 ## Friday post (Jumaat Mubarak)
@@ -47,6 +40,27 @@ On Fridays, also write 2 talking-video scripts for Arkan for the coming week (30
 - Schedule for Friday 10:00 Malaysia time (02:00 UTC), before Friday prayers: Instagram as a single-image post, TikTok as a photo post.
 
 Posting times (Malaysia time, GMT+8): 20:30 by default; 12:00–13:00 also works. Gulf audience: 21:00–23:00 MYT.
+
+
+## Daily motion reel (every day, 11:00 MYT task)
+A 25–40 s animated explainer, rendered with `tools/social/motion.py` (format at the top of that file) in the same style as the
+reference reel: light background, logo header with a red progress line, words that build in, numbers that count up,
+small animated illustrations, logo outro. Silent unless a licensed track is in `tools/social/music/`.
+- **Monday & Wednesday:** same topic as that day's blog post and carousel (last "Used topics" entry dated today).
+- **Other days**, rotate by weekday:
+  - Tuesday: one service explained (formation, banking applications, marketplaces, FBA prep, attestation, visas offered).
+  - Thursday: one country spotlight (what we set up there, from price, what the client needs), from tools/catalog.py.
+  - Friday: a short company overview ("what we do" + "our promise"); no prices, keep it calm (posted after Friday prayers).
+  - Saturday: myth vs fact (e.g. "A US company gives me a US visa" → it doesn't).
+  - Sunday: "what you need" checklist for one service (documents: passport, full residential address, national ID number…).
+- 5–8 scenes: intro → 2–4 feature/stat scenes → checklist → outro. One idea per scene, short words.
+- Every number must come from the website (tools/catalog.py, countries.html). No guarantees, same compliance rules.
+- Outro CTA: WhatsApp +60 11-2447 7685, URL = the matching page (wizz.com.my/usa, /uk, /packages, /countries …).
+- Render `--preview` first, look at all 6 frames, fix overflow by shortening text, then render the MP4.
+- Do **not** post through Postiz: send the MP4 + caption to the owner; his n8n workflow (Google Drive → Postiz) posts it.
+- Log it under "Reels" below: `<date> · <topic>`. Don't repeat a topic within 3 weeks.
+
+## Reels
 
 ## Backlog (take the next unused topics, then mark them used with the date)
 1. US LLC vs UK Ltd: which fits your business? (blog: blog-llc-or-ltd.html)
