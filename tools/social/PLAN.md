@@ -30,6 +30,13 @@ On Monday and Wednesday one topic becomes:
 3. **Captions** for Instagram and TikTok.
 4. If a Postiz key is saved (admin page → Settings), the carousel is **scheduled** on Instagram and TikTok for 20:30 Malaysia time.
    Otherwise the slides and captions are sent to the owner to post by hand.
+5. A **reel** (vertical video) from the same carousel, for the owner's n8n workflow:
+   - `python3 tools/social/carousel.py spec.json reel_slides --reel` (same spec; hides "Swipe" and the page counter),
+     then `python3 tools/social/reel.py reel_slides <name>-reel.mp4 --name <name>` (15–25 s, 1080×1920, H.264, silent audio track).
+   - Send the MP4 and its caption to the owner. The owner drops it into the Google Drive folder that the n8n
+     "Social Media Automation" workflow watches; n8n uploads it to Postiz and schedules the reel.
+   - Do not post the reel through Postiz yourself (n8n does it), so nothing is posted twice.
+   - Check one frame of the reel before sending (text readable, nothing cut off).
 On Fridays, also write 2 talking-video scripts for Arkan for the coming week (30–60 s each).
 
 ## Friday post (Jumaat Mubarak)

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Wizz TikTok/Instagram carousel renderer (1080x1920, English only).
 
-Usage:  python3 tools/social/carousel.py spec.json out_dir
+Usage:  python3 tools/social/carousel.py spec.json out_dir [--reel]
+        --reel renders the slides for a video (no "Swipe" label, no page counter); then run reel.py.
 Setup once: cd tools/social && npm install   (fonts)   ·   Playwright with Chromium must be available.
 
 Every slide keeps TikTok's safe area clear: 300px top (search bar), ~560px bottom (caption, buttons),
@@ -78,9 +79,11 @@ SAFE_BOTTOM = 1380  # px; below this TikTok's caption and buttons cover the imag
 def rich(t):  # escape, then allow <r>…</r> for red words
     return re.sub(r"&lt;r&gt;(.*?)&lt;/r&gt;", r'<span class="red">\1</span>', html.escape(t))
 
+REEL = False
+
 def slide_html(s, i, n, k):
     top = (f'<div class="top"><div class="brand"><svg class="logo" viewBox="330 428 420 204">{LOGO}</svg>'
-           f'<span class="bname">Wizz Smart<br>Services</span></div><span class="n">{i:02d} / {n:02d}</span></div>')
+           f'<span class="bname">Wizz Smart<br>Services</span></div>' + ('' if REEL else f'<span class="n">{i:02d} / {n:02d}</span>') + '</div>')
     kind = s["kind"]
     if kind == "cover":
         # TikTok ads reject covers that don't name the advertiser and the service being sold
@@ -88,7 +91,7 @@ def slide_html(s, i, n, k):
         return top + (f'<div class="eb">{rich(s["eyebrow"])}</div>' if s.get("eyebrow") else "") + f'<h1>{rich(s["title"])}</h1>' + \
                (f'<p class="lede">{rich(s["lede"])}</p>' if s.get("lede") else "") + \
                f'<div class="offer"><b>{rich(s["offer"])}</b><span>by Wizz Smart Services Sdn. Bhd., Malaysia</span></div>' + \
-               '<div class="swipe"><i>Swipe</i> →</div>'
+               ('' if REEL else '<div class="swipe"><i>Swipe</i> →</div>')
     if kind == "cta":
         btns = "".join(f'<div class="btn{" o" if j else ""}">{rich(b)} <span>→</span></div>' for j, b in enumerate(s.get("buttons", [])))
         return top + f'<div class="eb">{rich(s.get("eyebrow", "Wizz Smart Services"))}</div><h1>{rich(s["title"])}</h1>' + \
@@ -133,4 +136,6 @@ async def main(spec_path, out):
     if bad: raise SystemExit("Safe-area problems:\n  " + "\n  ".join(bad))
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1], sys.argv[2]))
+    args = [a for a in sys.argv[1:] if a != "--reel"]
+    REEL = "--reel" in sys.argv
+    asyncio.run(main(args[0], args[1]))
