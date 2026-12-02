@@ -152,3 +152,4 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 - 2026-11-25 · Topic 22, Attestation and apostille: why your company documents need them (blog + carousel, light cover, sent for manual posting)
 - 2026-11-27 · Jumaat Mubarak (Al-Jumu'ah 62:10, night, sent for manual posting)
 - 2026-11-30 · Topic 23, Malaysia Sdn. Bhd. for foreign owners: the resident director rule (blog + carousel, dark cover, sent for manual posting)
+- 2026-12-02 · Topic 24, Amazon Brand Registry: why the trademark comes first (blog + carousel, light cover, sent for manual posting)
