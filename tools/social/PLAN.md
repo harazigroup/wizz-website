@@ -81,6 +81,7 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 - Log it under "Reels" below: `<date> · <topic>`. Don't repeat a topic within 3 weeks.
 
 ## Reels
+- 2026-12-02 · Amazon Brand Registry: why the trademark comes first
 
 ## Backlog (take the next unused topics, then mark them used with the date)
 1. US LLC vs UK Ltd: which fits your business? (blog: blog-llc-or-ltd.html)
