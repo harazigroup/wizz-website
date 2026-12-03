@@ -519,7 +519,7 @@ AR.update({
 
 AR.update({
 "Yearly: registered agent from $119 per year plus the state annual report where the state requires one (New Mexico has none).": "سنوياً: الوكيل المسجّل من $119، إضافةً إلى التقرير السنوي للولاية إن كانت الولاية تشترطه (نيومكسيكو لا تشترطه).",
-"Yearly IRS tax return, required even with no activity: $399 for a single-owner LLC (Form 5472), $799 for 2+ owners (Form 1065).": "الإقرار الضريبي السنوي لمصلحة الضرائب الأمريكية، مطلوب حتى دون نشاط: $399 لشركة LLC بمالك واحد (النموذج 5472)، و$799 لشركتين بمالكين أو أكثر (النموذج 1065).",
+"Yearly IRS tax return: $399 for a single-owner LLC (Form 5472, required even with no activity) and $799 for 2+ owners (Form 1065).": "الإقرار الضريبي السنوي لمصلحة الضرائب الأمريكية: $399 لشركة LLC بمالك واحد (النموذج 5472، مطلوب حتى دون نشاط) و$799 لشركتين بمالكين أو أكثر (النموذج 1065).",
 "US tax return, single-owner LLC (Form 5472 + pro-forma 1120)": "الإقرار الضريبي الأمريكي لشركة LLC بمالك واحد (النموذج 5472 + 1120 الشكلي)",
 "US tax return, LLC with 2+ owners (Form 1065 + K-1s)": "الإقرار الضريبي الأمريكي لشركة LLC بمالكين أو أكثر (النموذج 1065 + K-1)",
 "Late US tax returns for past years": "الإقرارات الضريبية الأمريكية المتأخرة عن سنوات سابقة",

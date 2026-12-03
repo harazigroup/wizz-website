@@ -501,7 +501,7 @@ for st, tier, ff, yf, rm_f, rm_y, note in _USS:
     QCAT.append({"g": "US LLC by state", "name": f"{st} LLC yearly state upkeep", "detail": f"Not payable now. From year 2, each year: registered agent renewal and any state filing; state fee ({yf}) included. The yearly IRS tax return is separate (see US yearly IRS tax return).", "usd": int(round(rm_y / _RATES["MYR"])), "myr": rm_y, "from": True})
 for _n, _d, _u, _m in (
     ("US yearly IRS tax return · single-owner LLC", "Not payable now. Form 5472 + pro-forma 1120, due 15 April each year for the previous year, required even with no income or activity (IRS penalty for not filing can be USD 25,000). Includes preparation and filing, with proof of filing.", 399, 1699),
-    ("US yearly IRS tax return · LLC with 2+ owners", "Not payable now. Form 1065 partnership return with a K-1 for each owner, e-filed, due 15 March each year for the previous year, required even with no activity. Late filing penalties are charged per owner per month.", 799, 3299),
+    ("US yearly IRS tax return · LLC with 2+ owners", "Not payable now. Form 1065 partnership return with a K-1 for each owner, e-filed, due 15 March each year for the previous year, required for any year with income or expenses. Late filing penalties are charged per owner per month.", 799, 3299),
     ("Late US tax return for a past year", "For a tax year that was not filed on time. Includes a reasonable-cause statement to the IRS. Quoted per year after review.", 0, 0)):
     QCAT.append({"g": "US yearly obligations", "name": _n, "detail": _d, "usd": _u, "myr": _m, "from": True})
 open(f"{D}/quote-catalog.json", "w").write(json.dumps(QCAT, ensure_ascii=False))
