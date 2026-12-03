@@ -1,10 +1,10 @@
 # US LLC formation and yearly state upkeep by state, for the team quote builder (Admin → Leads → Quote).
 # State fees checked Nov 2026 (state websites / LLC University). Our prices in MYR include the state fee
-# and registered agent. Federal Form 5472 filing (RM 3,500) is the same for every state and is separate.
+# and registered agent. The yearly IRS tax return (RM 1,699 single owner, Form 5472; RM 3,299 for 2+ owners, Form 1065) is the same in every state and is separate.
 # tier: low / mid / high = state taxes and yearly fees.
 US_STATES = [
  # state, tier, formation state fee, yearly state fee, formation RM, yearly upkeep RM, note
- ("New Mexico",   "low",  "$50",  "$0, no annual report",                 1299, 500, "No annual report. Gross receipts tax (about 5%) applies only to sales to New Mexico customers above $100k a year."),
+ ("New Mexico",   "low",  "$50",  "$0, no annual report",                 1299, 499, "No annual report. Gross receipts tax (about 5%) applies only to sales to New Mexico customers above $100k a year."),
  ("Wyoming",      "low",  "$100", "$60 annual report (min)",              1499, 1100, "No state income or franchise tax. Owner privacy."),
  ("Montana",      "low",  "$35",  "$20 annual report (waived if filed by 15 April, 2026-2027)", 1299, 700, "No state sales tax. Annual report due 15 April."),
  ("South Dakota", "low",  "$150", "$55 annual report",                    1699, 1100, "No state income, franchise or gross receipts tax. 4.2% sales tax on sales to SD customers above $100k a year."),

@@ -299,5 +299,25 @@
   },
   "desc": "Add-on service. Approval of any account is decided by the provider.",
   "image": ""
+ },
+ "addon-us-tax-single": {
+  "name": "US tax return, single-owner LLC (Form 5472 + pro-forma 1120)",
+  "amount": 399,
+  "currency": "USD",
+  "fixed": {
+   "MYR": 1699
+  },
+  "desc": "Add-on service. Approval of any account is decided by the provider.",
+  "image": ""
+ },
+ "addon-us-tax-multi": {
+  "name": "US tax return, LLC with 2+ owners (Form 1065 + K-1s)",
+  "amount": 799,
+  "currency": "USD",
+  "fixed": {
+   "MYR": 3299
+  },
+  "desc": "Add-on service. Approval of any account is decided by the provider.",
+  "image": ""
  }
 }

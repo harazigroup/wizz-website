@@ -1658,5 +1658,12 @@
 "Low yearly costs and strong privacy for owners.": "年度费用低，所有者隐私保护强。",
 "Any other state": "任何其他州",
 "Texas, Florida, Nevada and all other states, with a written quote. Registered agent service in all 50 states.": "德克萨斯州、佛罗里达州、内华达州及所有其他州，提供书面报价。全美 50 个州均提供注册代理人服务。",
-"$149 + state fee": "$149 + 州政府费用"
+"$149 + state fee": "$149 + 州政府费用",
+"Yearly IRS tax return, required even with no activity: $399 for a single-owner LLC (Form 5472), $799 for 2+ owners (Form 1065).": "每年须向美国国税局（IRS）申报税表，即使无业务也必须申报：单一所有人 LLC $399（5472 表），2 名及以上所有人 $799（1065 表）。",
+"US tax return, single-owner LLC (Form 5472 + pro-forma 1120)": "美国税表申报，单一所有人 LLC（5472 表 + 形式 1120 表）",
+"US tax return, LLC with 2+ owners (Form 1065 + K-1s)": "美国税表申报，2 名及以上所有人的 LLC（1065 表 + K-1）",
+"Late US tax returns for past years": "补报以往年度的美国税表",
+"$399": "$399",
+"$799": "$799",
+"Yearly: registered agent from $119 per year plus the state annual report where the state requires one (New Mexico has none).": "每年：注册代理人 $119 起，如州政府要求则另加州年度报告（新墨西哥州无需）。"
 }
