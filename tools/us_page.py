@@ -10,6 +10,10 @@ US_T = [t for t in US["tiers"] if not t.get("grp")]
 TESTIMONIALS = []
 
 USAR = {
+ "Our lowest price. No annual report, so the lowest running cost.": "أقل سعر لدينا. لا يتطلب تقريراً سنوياً، لذا فهو الأقل تكلفة في التشغيل.",
+ "Low yearly costs and strong privacy for owners.": "تكاليف سنوية منخفضة وخصوصية قوية للمالكين.",
+ "Any other state": "أي ولاية أخرى",
+ "Texas, Florida, Nevada and all other states, with a written quote. Registered agent service in all 50 states.": "تكساس وفلوريدا ونيفادا وجميع الولايات الأخرى، بعرض سعر مكتوب. خدمة الوكيل المسجّل في جميع الولايات الخمسين.",
  "United States": "الولايات المتحدة",
  "Start your US company from anywhere in the world": "أسّس شركتك الأمريكية من أي مكان في العالم",
  "We form your LLC, apply for your EIN and set up the address and paperwork you need to sell to US customers. Fully remote, with a team you can reach on WhatsApp.":
@@ -232,9 +236,10 @@ ents = ent("LLC", "Simple to run and the usual choice for e-commerce sellers, ag
        ent("C-Corp", "For startups that plan to raise money from investors.",
            ["Issues shares and stock options", "Preferred by most venture investors, usually in Delaware", "More formal rules and yearly filings"], "Available on request, with a written quote")
 states = "".join(f'<div class="us-state">{T("b", s)}{T("p", d)}</div>' for s, d in [
-    ("Wyoming", "Our default. Low yearly costs and strong privacy for owners."),
-    ("New Mexico", "No annual report, so the lowest running cost."),
-    ("Delaware", "Best known with investors. Higher yearly state tax.")])
+    ("New Mexico", "Our lowest price. No annual report, so the lowest running cost."),
+    ("Wyoming", "Low yearly costs and strong privacy for owners."),
+    ("Delaware", "Best known with investors. Higher yearly state tax."),
+    ("Any other state", "Texas, Florida, Nevada and all other states, with a written quote. Registered agent service in all 50 states.")])
 
 # comparison table built from the catalog: each tier adds to the one before
 rows, owner = [], []
@@ -376,10 +381,11 @@ US_CSS = r'''
 .us-ent ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px}
 .us-ent li{display:flex;gap:9px;align-items:flex-start}.us-ent li svg{margin-top:3px}
 .us-ent-note{margin:16px 0 0!important;font-size:13px;font-weight:600;color:var(--ink)!important}
-.us-states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.us-states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 .us-state{padding:18px 22px;border-inline-start:1px solid var(--line)}
 .us-state:first-child{border-inline-start:0}
 .us-state b{font-size:16px}.us-state p{margin:4px 0 0;color:var(--muted);font-size:14px}
+@media (min-width:641px) and (max-width:900px){.us-states{grid-template-columns:repeat(2,minmax(0,1fr))}.us-state:nth-child(3){border-inline-start:0}.us-state:nth-child(n+3){border-top:1px solid var(--line)}}
 .us-cmp-h{font-size:22px;margin:56px 0 16px}
 .us-cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 .us-cmp{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}

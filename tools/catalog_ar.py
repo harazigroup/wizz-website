@@ -498,3 +498,21 @@ AR.update({
 "Regional headquarters, holding companies, trading and tech businesses": "المقرات الإقليمية والشركات القابضة وشركات التجارة والتقنية",
 "Every Singapore company needs at least one director who lives in Singapore. If you don't have one, we provide a nominee resident director.": "تحتاج كل شركة سنغافورية إلى مدير واحد على الأقل مقيم في سنغافورة، وإن لم يتوفر لديك نوفّر مديراً مقيماً (Nominee).",
 })
+
+AR.update({
+"LLC in New Mexico, Wyoming or any other US state. Owned 100% by non-residents.": "شركة ذات مسؤولية محدودة (LLC) في نيومكسيكو أو وايومنغ أو أي ولاية أمريكية أخرى، مملوكة بالكامل لغير المقيمين.",
+"Starter price is for New Mexico. Wyoming: add $50.": "سعر الباقة الأساسية لولاية نيومكسيكو. وايومنغ: أضف $50.",
+"Other US states and C-Corps: written quote.": "الولايات الأمريكية الأخرى وشركات C-Corp: عرض سعر مكتوب.",
+"US registered agent, any state (12 months)": "وكيل مسجّل في أمريكا، أي ولاية (12 شهراً)",
+"Switch your US registered agent to us": "انقل الوكيل المسجّل لشركتك الأمريكية إلينا",
+"US EIN only, standard (4–6 weeks)": "الرقم الضريبي الأمريكي EIN فقط، عادي (4–6 أسابيع)",
+"US EIN only, express (24–48 hours)": "الرقم الضريبي الأمريكي EIN فقط، سريع (24–48 ساعة)",
+"US annual report filing, any state": "تقديم التقرير السنوي في أمريكا، أي ولاية",
+"US branch registration for an existing foreign company": "تسجيل فرع في أمريكا لشركة أجنبية قائمة",
+"$119": "$119",
+"$99": "$99",
+"$149": "$149",
+"$99 + state fee": "$99 + رسوم الولاية",
+"$149 + state fee": "$149 + رسوم الولاية",
+"from $949": "من $949"
+})

@@ -1,10 +1,10 @@
 {
  "us-starter": {
   "name": "United States - Starter",
-  "amount": 289,
+  "amount": 329,
   "currency": "USD",
   "fixed": {
-   "MYR": 1199
+   "MYR": 1299
   },
   "desc": "Includes: State filing fee included; Articles of organization & operating agreement; EIN application for non-residents; Registered agent, 12 months; Digital document pack.",
   "image": "https://wizz.com.my/img/pay/us.png"
@@ -267,6 +267,36 @@
   "name": "Business bank or payment account application (per provider)",
   "amount": 199,
   "currency": "USD",
+  "desc": "Add-on service. Approval of any account is decided by the provider.",
+  "image": ""
+ },
+ "addon-us-ra": {
+  "name": "US registered agent, any state (12 months)",
+  "amount": 119,
+  "currency": "USD",
+  "fixed": {
+   "MYR": 499
+  },
+  "desc": "Add-on service. Approval of any account is decided by the provider.",
+  "image": ""
+ },
+ "addon-ein": {
+  "name": "US EIN only, standard (4–6 weeks)",
+  "amount": 99,
+  "currency": "USD",
+  "fixed": {
+   "MYR": 399
+  },
+  "desc": "Add-on service. Approval of any account is decided by the provider.",
+  "image": ""
+ },
+ "addon-ein-express": {
+  "name": "US EIN only, express (24–48 hours)",
+  "amount": 149,
+  "currency": "USD",
+  "fixed": {
+   "MYR": 599
+  },
   "desc": "Add-on service. Approval of any account is decided by the provider.",
   "image": ""
  }

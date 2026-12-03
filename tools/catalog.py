@@ -8,15 +8,15 @@ def fx(cur, amount):
     """USD base price for a price set in another currency (rounded up, with the same 2% buffer)."""
     return _math.ceil(amount / RATES[cur] * 1.02)
 COUNTRIES = [
- dict(c="US", n="United States", g="North America", e="LLC in Wyoming or New Mexico (Delaware on request). Owned 100% by non-residents.",
+ dict(c="US", n="United States", g="North America", e="LLC in New Mexico, Wyoming or any other US state. Owned 100% by non-residents.",
   tiers=[
-   dict(sku="us-starter", n="Starter", p=289, fix={"MYR": 1199}, buy=True, i=["State filing fee included","Articles of organization & operating agreement","EIN application for non-residents","Registered agent, 12 months","Digital document pack"]),
+   dict(sku="us-starter", n="Starter", p=329, fix={"MYR": 1299}, buy=True, frm=True, i=["State filing fee included","Articles of organization & operating agreement","EIN application for non-residents","Registered agent, 12 months","Digital document pack"]),
    dict(sku="us-business", n="Business", p=849, fix={"MYR": 3499}, buy=True, pop=True, plus="Everything in Starter, plus", i=["US business mailing address, 12 months","Business account application support (one provider)","Amazon / Shopify readiness call"]),
    dict(sku="us-complete", n="Complete", p=1699, fix={"MYR": 6999}, buy=True, plus="Everything in Business, plus", i=["First-year Form 5472 + pro-forma 1120 filing","State annual report filing","Compliance calendar & reminders"]),
    dict(sku=None, grp="us-fda", n="FDA facility registration + US Agent", p=fx("MYR", 1999), fix={"MYR": 1999}, i=["Food facility registration with the US FDA","US Agent appointed, 12 months","FDA registration number & confirmation","For food, drinks and dietary supplements"]),
    dict(sku=None, grp="us-fda", n="US label review", p=None, i=["Supplement Facts / Nutrition Facts checked","Ingredient list and claims checked against US rules","Quoted per product"])],
   groups={"us-fda": ("FDA registration for food & supplements", "Selling food, drinks or dietary supplements in the US? The facility that makes them must register with the US FDA and appoint a US Agent. The FDA charges no government fee.")},
-  notes=["Delaware: add $100. Delaware charges a $400 yearly tax from 2026.","Yearly renewal from $499 (registered agent + annual report)."]),
+  notes=["Starter price is for New Mexico. Wyoming: add $50.","Delaware: add $100. Delaware charges a $400 yearly tax from 2026.","Other US states and C-Corps: written quote.","Yearly renewal from $499 (registered agent + annual report)."]),
  dict(c="UK", n="United Kingdom", g="Europe", e="Private limited company (Ltd) at Companies House. No UK-resident director needed.",
   tiers=[
    dict(sku="uk-starter", n="Starter", p=499, fix={"MYR": 2099}, buy=True, i=["Companies House fee (£100) included","Director identity verification","Registered office address, 12 months","Share certificates & digital documents"]),
@@ -106,6 +106,10 @@ ADDON_FIX = {
  "Amazon seller account application support": {"MYR": 1999},
  MKT: {"MYR": 300},
  "Shopify store setup": {"MYR": 899},
+ "US registered agent, any state (12 months)": {"MYR": 499},
+ "US EIN only, standard (4–6 weeks)": {"MYR": 399},
+ "US EIN only, express (24–48 hours)": {"MYR": 599},
+ "US branch registration for an existing foreign company": {"MYR": 3799},
 }
 _u = lambda a: fx("MYR", ADDON_FIX[a]["MYR"])
 ADDONS = [("Amazon seller account application support", f"${_u('Amazon seller account application support')}"),
@@ -114,16 +118,26 @@ ADDONS = [("Amazon seller account application support", f"${_u('Amazon seller ac
           ("Business bank or payment account application (per provider)", "$199"),
           ("Amazon FBA prep from Malaysia", "quote"),
           ("Document attestation / apostille", "quote"),
-          ("Add a partner to your US LLC", "quote")]
+          ("Add a partner to your US LLC", "quote"),
+          ("US registered agent, any state (12 months)", "$119"),
+          ("Switch your US registered agent to us", "$99 + state fee"),
+          ("US EIN only, standard (4–6 weeks)", "$99"),
+          ("US EIN only, express (24–48 hours)", "$149"),
+          ("US annual report filing, any state", "$149 + state fee"),
+          ("US branch registration for an existing foreign company", f"from ${_u('US branch registration for an existing foreign company')}")]
 
 # Add-ons that can be bought online (label must match ADDONS above). Prices in USD per unit.
 ADDON_SKUS = {
  "Amazon seller account application support": ("addon-amazon", _u("Amazon seller account application support")),
  MKT: ("addon-marketplace", _u(MKT)),
  "Business bank or payment account application (per provider)": ("addon-bank", 199),
+ "US registered agent, any state (12 months)": ("addon-us-ra", 119),
+ "US EIN only, standard (4–6 weeks)": ("addon-ein", 99),
+ "US EIN only, express (24–48 hours)": ("addon-ein-express", 149),
 }
 # Add-ons we quote case by case: the button opens WhatsApp instead of the cart.
-ADDON_CONTACT = {"Shopify store setup", "Amazon FBA prep from Malaysia", "Document attestation / apostille", "Add a partner to your US LLC"}
+ADDON_CONTACT = {"Shopify store setup", "Amazon FBA prep from Malaysia", "Document attestation / apostille", "Add a partner to your US LLC",
+                 "Switch your US registered agent to us", "US annual report filing, any state", "US branch registration for an existing foreign company"}
 
 # Established companies (1+ year) for acquisition, e.g. to support a Saudi investment licence. Priced in ringgit.
 # Not sold online: clients contact us first so we can match an available company.
