@@ -137,6 +137,12 @@ USAR = {
  "How long does it take?": "كم تستغرق العملية؟",
  "The LLC is usually filed within 1 to 3 business days after our checks. The EIN usually follows 2 to 3 days after the company is incorporated. Bank and payment accounts depend on each provider.":
    "يتم تسجيل الشركة عادةً خلال يوم إلى 3 أيام عمل بعد التحقق. ويصدر رقم EIN عادةً خلال 2 إلى 3 أيام بعد تأسيس الشركة. أما الحسابات البنكية وحسابات الدفع فتعتمد على كل مزوّد.",
+ "Do I need an EIN if my company won't do business in the US?":
+   "هل أحتاج إلى رقم EIN إذا كانت شركتي لن تمارس أي نشاط في أمريكا؟",
+ "Yes. A US LLC owned by a non-resident must file a yearly return with the IRS, even if it has no US customers or income, and that return needs an EIN. Banks, Stripe, Amazon and other payment and marketplace providers also ask for it. Your EIN is included in every US package.":
+   "نعم. يجب على أي شركة LLC أمريكية يملكها غير مقيم تقديم إقرار سنوي لمصلحة الضرائب الأمريكية (IRS)، حتى لو لم يكن لديها عملاء أو دخل في أمريكا، وهذا الإقرار يتطلب رقم EIN. كما تطلبه البنوك وStripe وأمازون وغيرها من مزوّدي الدفع والمنصات. رقم EIN مشمول في جميع الباقات الأمريكية.",
+ "It depends on your activity, where you live and where your customers are. Every foreign-owned LLC files a yearly IRS return: Form 5472 for a single owner, required even with no activity, or Form 1065 for 2+ owners. We file it from $399 a year, and the Complete package covers the first year. For tax advice we refer you to a qualified tax professional.":
+   "يعتمد ذلك على نشاطك ومكان إقامتك ومكان عملائك. كل شركة LLC يملكها أجنبي تقدّم إقراراً سنوياً لمصلحة الضرائب الأمريكية: النموذج 5472 للمالك الواحد، وهو مطلوب حتى دون نشاط، أو النموذج 1065 لمالكين أو أكثر. نتولى تقديمه ابتداءً من $399 سنوياً، والباقة الكاملة تشمل السنة الأولى. وللاستشارات الضريبية نحيلك إلى مستشار ضريبي مؤهل.",
  "Will I get a US bank account and Stripe?": "هل سأحصل على حساب بنكي أمريكي وعلى Stripe؟",
  "We prepare and submit complete applications to suitable providers such as Wise, Payoneer and Stripe. Approval is always the provider's decision, based on their own checks, so no one can guarantee it.":
    "نجهّز ونقدّم طلبات كاملة لدى مزوّدين مناسبين مثل Wise وPayoneer وStripe. والموافقة دائماً قرار المزوّد بناءً على فحوصاته الخاصة، لذلك لا يمكن لأحد أن يضمنها.",
@@ -144,7 +150,7 @@ USAR = {
  "No. Forming a company does not give you a visa, residency or the right to work in the US. Immigration is a separate process.":
    "لا. تأسيس شركة لا يمنحك تأشيرة أو إقامة أو حق العمل في أمريكا. الهجرة إجراء منفصل تماماً.",
  "What taxes will I pay?": "ما الضرائب التي سأدفعها؟",
- "It depends on your activity, where you live and where your customers are. Every foreign-owned LLC must file Form 5472 each year, which our Complete package covers. For tax advice we refer you to a qualified tax professional.":
+ "It depends on your activity, where you live and where your customers are. Every foreign-owned LLC files a yearly IRS return: Form 5472 for a single owner, required even with no activity, or Form 1065 for 2+ owners. We file it from $399 a year, and the Complete package covers the first year. For tax advice we refer you to a qualified tax professional.":
    "يعتمد ذلك على نشاطك ومكان إقامتك ومكان عملائك. وعلى كل شركة LLC مملوكة لأجنبي تقديم نموذج 5472 سنوياً، وهو مشمول في باقة Complete. وللاستشارات الضريبية نحيلك إلى مختص ضرائب مؤهل.",
  "What happens after the first year?": "ماذا يحدث بعد السنة الأولى؟",
  "You renew the registered agent and file the state's annual report, and the federal filings continue each year. We send reminders and can handle the renewal for you.":
@@ -270,10 +276,11 @@ if TESTIMONIALS:
 faqs = [("Do I need to be a US citizen or live in the US?", "No. Non-residents can own 100% of a US LLC. You don't need to travel to the US, and you don't need an SSN or ITIN to get an EIN."),
         ("What do you need from me?", "A copy of your passport, your full residential address, your national ID number, a few company name choices and a short description of your business."),
         ("How long does it take?", "The LLC is usually filed within 1 to 3 business days after our checks. The EIN usually follows 2 to 3 days after the company is incorporated. Bank and payment accounts depend on each provider."),
+        ("Do I need an EIN if my company won't do business in the US?", "Yes. A US LLC owned by a non-resident must file a yearly return with the IRS, even if it has no US customers or income, and that return needs an EIN. Banks, Stripe, Amazon and other payment and marketplace providers also ask for it. Your EIN is included in every US package."),
         ("Will I get a US bank account and Stripe?", "We prepare and submit complete applications to suitable providers such as Wise, Payoneer and Stripe. Approval is always the provider's decision, based on their own checks, so no one can guarantee it."),
         ("Does a US company give me a visa or residency?", "No. Forming a company does not give you a visa, residency or the right to work in the US. Immigration is a separate process."),
         ("Can I add a partner to my LLC later?", "Yes. We prepare the amended operating agreement, check your state's rules, coordinate the new EIN and help update your bank and payment accounts. Your yearly filings change to a partnership return, so we also point you to a US tax adviser. Ask us for a quote."),
-        ("What taxes will I pay?", "It depends on your activity, where you live and where your customers are. Every foreign-owned LLC must file Form 5472 each year, which our Complete package covers. For tax advice we refer you to a qualified tax professional."),
+        ("What taxes will I pay?", "It depends on your activity, where you live and where your customers are. Every foreign-owned LLC files a yearly IRS return: Form 5472 for a single owner, required even with no activity, or Form 1065 for 2+ owners. We file it from $399 a year, and the Complete package covers the first year. For tax advice we refer you to a qualified tax professional."),
         ("What happens after the first year?", "You renew the registered agent and file the state's annual report, and the federal filings continue each year. We send reminders and can handle the renewal for you.")]
 faq_html = "".join(f"<details><summary{tk(q)}>{esc(q)}</summary>{T('p', a)}</details>" for q, a in faqs)
 faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [

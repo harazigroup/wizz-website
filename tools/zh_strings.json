@@ -1665,5 +1665,9 @@
 "$399": "$399",
 "$799": "$799",
 "Yearly: registered agent from $119 per year plus the state annual report where the state requires one (New Mexico has none).": "每年：注册代理人 $119 起，如州政府要求则另加州年度报告（新墨西哥州无需）。",
-"Yearly IRS tax return: $399 for a single-owner LLC (Form 5472, required even with no activity) and $799 for 2+ owners (Form 1065).": "每年向美国国税局（IRS）申报税表：单一所有人 LLC $399（5472 表，即使无业务也必须申报），2 名及以上所有人 $799（1065 表）。"
+"Yearly IRS tax return: $399 for a single-owner LLC (Form 5472, required even with no activity) and $799 for 2+ owners (Form 1065).": "每年向美国国税局（IRS）申报税表：单一所有人 LLC $399（5472 表，即使无业务也必须申报），2 名及以上所有人 $799（1065 表）。",
+"Do I need an EIN if my company won't do business in the US?": "如果我的公司不在美国开展业务，还需要 EIN 吗？",
+"Yes. A US LLC owned by a non-resident must file a yearly return with the IRS, even if it has no US customers or income, and that return needs an EIN. Banks, Stripe, Amazon and other payment and marketplace providers also ask for it. Your EIN is included in every US package.": "需要。由非美国居民拥有的美国 LLC 每年都必须向美国国税局（IRS）申报税表，即使在美国没有客户或收入，而申报必须使用 EIN。银行、Stripe、亚马逊等支付和电商平台也会要求提供 EIN。所有美国套餐均包含 EIN 申请。",
+"It depends on your activity, where you live and where your customers are. Every foreign-owned LLC files a yearly IRS return: Form 5472 for a single owner, required even with no activity, or Form 1065 for 2+ owners. We file it from $399 a year, and the Complete package covers the first year. For tax advice we refer you to a qualified tax professional.": "这取决于您的业务、居住地以及客户所在地。每家外资 LLC 每年都要向 IRS 申报：单一所有人提交 5472 表（即使无业务也必须申报），2 名及以上所有人提交 1065 表。我们每年 $399 起代为申报，Complete 套餐包含第一年。税务建议请咨询合格的税务专业人士。",
+"Every foreign-owned US LLC needs an EIN, even with no US business, because the IRS requires it for the yearly tax return. It's included in every US package.": "每家外资美国 LLC 都需要 EIN，即使在美国没有业务，因为 IRS 年度税表必须使用它。所有美国套餐均包含 EIN 申请。"
 }

@@ -526,3 +526,5 @@ AR.update({
 "$399": "$399",
 "$799": "$799"
 })
+
+AR.update({"Every foreign-owned US LLC needs an EIN, even with no US business, because the IRS requires it for the yearly tax return. It's included in every US package.": "كل شركة LLC أمريكية يملكها أجنبي تحتاج إلى رقم EIN، حتى دون أي نشاط في أمريكا، لأن مصلحة الضرائب تشترطه للإقرار السنوي. وهو مشمول في جميع الباقات الأمريكية."})
