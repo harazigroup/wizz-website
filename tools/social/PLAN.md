@@ -158,4 +158,5 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 - 2026-11-27 · Jumaat Mubarak (Al-Jumu'ah 62:10, night, sent for manual posting)
 - 2026-11-30 · Topic 23, Malaysia Sdn. Bhd. for foreign owners: the resident director rule (blog + carousel, dark cover, sent for manual posting)
 - 2026-12-02 · Topic 24, Amazon Brand Registry: why the trademark comes first (blog + carousel, light cover, sent for manual posting)
+- 2026-12-07 · Topic 25, MM2H and company formation: two different things (blog + carousel, dark cover, sent for manual posting)
 - 2026-12-04 · Jumaat Mubarak (At-Talaq 65:2-3, emerald, sent for manual posting)
