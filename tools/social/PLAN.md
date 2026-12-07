@@ -127,7 +127,8 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 36. Preparing a strong Wise, Payoneer or Stripe application (what the provider decides)
 
 ## Posting queue (owner posts by hand, in this order)
-Last carousel posted on Instagram: Topic 21 (Netherlands BV). Next to post: Topic 22 (attestation and apostille), then 23 (Malaysia Sdn. Bhd. resident director), 24 (Amazon Brand Registry), 25 (MM2H). When the owner says a post is up, mark it "posted" in Used topics and move this line on.
+Instagram: last posted Topic 21 (Netherlands BV); next 22, 23, 24, 25.
+TikTok: last posted Topic 19 (Shopify store setup); next 20 (Canada), 21, 22, 23, 24, 25. When the owner says a post is up, mark it "posted" in Used topics and move this line on.
 
 ## Used topics
 - 2026-10-12 · UK company without living in the UK (posted)
