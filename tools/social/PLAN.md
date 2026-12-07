@@ -86,6 +86,7 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 - 2026-12-04 · Company overview: what we do + our promise
 - 2026-12-05 · Myth vs fact: US company myths (visa, living in the US, Stripe approval)
 - 2026-12-06 · What you need: US LLC checklist (passport, residential address, ownership shares; from RM 1,299)
+- 2026-12-07 · MM2H and company formation: two different things (offline fallback voice; Higgsfield daily limit)
 
 ## Backlog (take the next unused topics, then mark them used with the date)
 1. US LLC vs UK Ltd: which fits your business? (blog: blog-llc-or-ltd.html)
