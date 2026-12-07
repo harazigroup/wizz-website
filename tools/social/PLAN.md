@@ -126,9 +126,9 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 35. Egypt company setup for foreign founders (countries.html)
 36. Preparing a strong Wise, Payoneer or Stripe application (what the provider decides)
 
-## Posting queue (owner posts by hand, in this order)
-Instagram: last posted Topic 21 (Netherlands BV); next 22, 23, 24, 25.
-TikTok: last posted Topic 19 (Shopify store setup); next 20 (Canada), 21, 22, 23, 24, 25. When the owner says a post is up, mark it "posted" in Used topics and move this line on.
+## Posting queue
+Posting is automatic through Postiz (Instagram "Wizz Smart Services", TikTok "wizz.com.my"; never X). Images go to the "social" branch, then Supabase private.postiz_post() schedules them (see the scheduled task's "How to publish").
+Catch-up scheduled 2026-12-07 at 12:30 MYT daily: Instagram 22 (8 Dec), 23 (9 Dec), 24 (10 Dec), 25 (11 Dec); TikTok 20 (8 Dec), 21 (9 Dec), 22 (10 Dec), 23 (11 Dec), 24 (12 Dec), 25 (13 Dec). New posts go out at 20:30 MYT.
 
 ## Used topics
 - 2026-10-12 · UK company without living in the UK (posted)
