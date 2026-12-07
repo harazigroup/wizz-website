@@ -42,7 +42,7 @@ On Fridays, also write 2 talking-video scripts for Arkan for the coming week (30
 Posting times (Malaysia time, GMT+8): 20:30 by default; 12:00–13:00 also works. Gulf audience: 21:00–23:00 MYT.
 
 
-## Daily motion reel (every day, 10:37 MYT task)
+## Daily motion reel (STOPPED 2026-12-07 by the owner: no reels; the scheduled task was deleted. Keep only the Instagram/TikTok carousel posts and the Friday post. Do not make reels.)
 A 25–40 s animated explainer, rendered with `tools/social/motion.py` (format at the top of that file) in the same style as the
 reference reel: light background, logo header with a red progress line, words that build in, numbers that count up,
 small animated illustrations, logo outro. **Always with a voiceover** (reels are never posted silent); music only if a
