@@ -126,6 +126,9 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 35. Egypt company setup for foreign founders (countries.html)
 36. Preparing a strong Wise, Payoneer or Stripe application (what the provider decides)
 
+## Posting queue (owner posts by hand, in this order)
+Last carousel posted on Instagram: Topic 21 (Netherlands BV). Next to post: Topic 22 (attestation and apostille), then 23 (Malaysia Sdn. Bhd. resident director), 24 (Amazon Brand Registry), 25 (MM2H). When the owner says a post is up, mark it "posted" in Used topics and move this line on.
+
 ## Used topics
 - 2026-10-12 · UK company without living in the UK (posted)
 - 2026-10-12 · US LLC from anywhere (posted)
@@ -154,7 +157,7 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 - 2026-11-16 · Topic 19, Shopify store setup: what your company and store need before launch (blog + carousel, dark cover, sent for manual posting)
 - 2026-11-18 · Topic 20, Canada corporation for Amazon.ca sellers: Ontario or BC (blog + carousel, light cover, sent for manual posting)
 - 2026-11-20 · Jumaat Mubarak (Al-Ahzab 33:56, dusk, sent for manual posting)
-- 2026-11-23 · Topic 21, Netherlands BV for Amazon EU and Bol.com sellers (blog + carousel, dark cover, sent for manual posting)
+- 2026-11-23 · Topic 21, Netherlands BV for Amazon EU and Bol.com sellers (blog + carousel, dark cover, sent for manual posting; posted on Instagram by the owner)
 - 2026-11-25 · Topic 22, Attestation and apostille: why your company documents need them (blog + carousel, light cover, sent for manual posting)
 - 2026-11-27 · Jumaat Mubarak (Al-Jumu'ah 62:10, night, sent for manual posting)
 - 2026-11-30 · Topic 23, Malaysia Sdn. Bhd. for foreign owners: the resident director rule (blog + carousel, dark cover, sent for manual posting)
