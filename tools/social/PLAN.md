@@ -128,7 +128,7 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 
 ## Posting queue
 Posting is automatic through Postiz (Instagram "Wizz Smart Services", TikTok "wizz.com.my"; never X). Images go to the "social" branch, then Supabase private.postiz_post() schedules them (see the scheduled task's "How to publish").
-Catch-up scheduled 2026-12-07 at 12:30 MYT daily: Instagram 22 (8 Dec), 23 (9 Dec), 24 (10 Dec), 25 (11 Dec); TikTok 20 (8 Dec), 21 (9 Dec), 22 (10 Dec), 23 (11 Dec), 24 (12 Dec), 25 (13 Dec). New posts go out at 20:30 MYT.
+Catch-up queue at 12:30 MYT daily (cover themes: 20 light, 21 dark, 22 light, 23 dark, 24 light, 25 dark). Instagram: 20 Canada (light, posted by hand as a reel), 22 (8 Dec, light), 23 (9 Dec, dark), 24 (10 Dec, light), 25 (11 Dec, dark), 21 Dutch BV re-rendered LIGHT (12 Dec). TikTok: 20 (8 Dec, light), 21 (9 Dec, dark), 22 (10 Dec, light), 23 (11 Dec, dark), 24 (12 Dec, light), 25 (13 Dec, dark). Grid rule: covers must strictly alternate light/dark on each platform (Jumaat posts don't count). New carousels go out at 20:30 MYT on the day after the last queued carousel on that platform, with the opposite cover theme.
 
 ## Used topics
 - 2026-10-12 · UK company without living in the UK (posted)
