@@ -578,6 +578,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "saudi_page.p
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra_pages.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "refer_page.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "my_form_page.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "us_form_page.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "careers_page.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "partners_page.py")).read())
 
