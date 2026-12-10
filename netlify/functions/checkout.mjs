@@ -57,7 +57,7 @@ async function handler(req) {
         payment_intent_data: { description: `${label} · ${orderId}`.slice(0, 990), metadata: { sku: skus, order_id: orderId } }
       };
       if (discount) {
-        const c = await stripe("/coupons", { method: "POST", body: { amount_off: Math.round(discount * 100), currency: cur.toLowerCase(), duration: "once", max_redemptions: 1, name: `Referral ${ref}`.slice(0, 40), metadata: { ref_code: ref, order_id: orderId } } });
+        const c = await stripe("/coupons", { method: "POST", idempotencyKey: `${orderId}-coupon`, body: { amount_off: Math.round(discount * 100), currency: cur.toLowerCase(), duration: "once", max_redemptions: 1, name: `Referral ${ref}`.slice(0, 40), metadata: { ref_code: ref, order_id: orderId } } });
         base.discounts = { 0: { coupon: c.id } };
       }
       const done = { order_id: orderId, package: label, subtotal, discount, ref: ref || undefined, ref_min_met: ref ? myrValue >= REF_MIN_MYR : undefined, amount, currency: cur, lines: lines.map(l => ({ sku: l.sku, qty: l.qty, amount: l.amount })) };
@@ -66,14 +66,14 @@ async function handler(req) {
       if (input.embedded && pk.startsWith("pk_")) {
         try {
           const s = await stripe("/checkout/sessions", {
-            method: "POST", version: "2026-03-25.dahlia",
+            method: "POST", version: "2026-03-25.dahlia", idempotencyKey: `${orderId}-embedded`,
             body: { ...base, ui_mode: "embedded_page", return_url: `${site}/thank-you.html?session_id={CHECKOUT_SESSION_ID}` }
           });
           if (s.client_secret) return json(200, { provider: "stripe", embedded: true, client_secret: s.client_secret, publishable_key: pk, ...done });
         } catch (e) { console.error("embedded checkout failed, using hosted page", e); embErr = String(e.message).replace(/(sk|rk)_(live|test)_[A-Za-z0-9*]+/g, "[key]").slice(0, 300); }
       }
       const s = await stripe("/checkout/sessions", {
-        method: "POST",
+        method: "POST", idempotencyKey: `${orderId}-hosted`,
         body: { ...base, success_url: `${site}/thank-you.html?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${site}/packages.html` }
       });
       return json(200, { provider: "stripe", url: s.url, ...done, ...(embErr ? { embedded_error: embErr } : {}) });

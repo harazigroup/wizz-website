@@ -11,10 +11,10 @@ function form(obj, prefix = "", out = new URLSearchParams()) {
   return out;
 }
 
-export async function stripe(path, { method = "GET", body, version } = {}) {
+export async function stripe(path, { method = "GET", body, version, idempotencyKey } = {}) {
   const r = await fetch(`${API}${path}`, {
     method,
-    headers: { authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded", ...(version ? { "stripe-version": version } : {}) },
+    headers: { authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded", ...(version ? { "stripe-version": version } : {}), ...(idempotencyKey ? { "idempotency-key": idempotencyKey } : {}) },
     body: body ? form(body).toString() : undefined
   });
   const d = await r.json().catch(() => ({}));
