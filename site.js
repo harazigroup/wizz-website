@@ -275,7 +275,8 @@ else { try {
   const auto = () => { for (const x of (navigator.languages || [navigator.language || ''])) { const c = String(x).toLowerCase().slice(0, 2);
     if (c === 'en') return ''; if (c === 'zh' || c === 'ar' || c === 'ms') return c; } return ''; };
   const l = saved || auto();
-  if ((l === 'ar' || l === 'ms' || l === 'zh') && !bot && !/[?&]lang=en\b/.test(location.search)) location.replace(langUrl(l));
+  const enOnly = document.body.hasAttribute('data-en-only'); // English-only pages have no translated copy
+  if ((l === 'ar' || l === 'ms' || l === 'zh') && !bot && !enOnly && !/[?&]lang=en\b/.test(location.search)) location.replace(langUrl(l));
 } catch(e) {} }
 if (lang === 'en') { renderBlog(); renderArticle(); }
 

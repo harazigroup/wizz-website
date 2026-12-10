@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 D = "/home/claude/wizz-dist"
 T = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://wizz.com.my"
-SKIP = {"admin.html", "quote.html", "invoice.html"}
+SKIP = {"admin.html", "quote.html", "invoice.html", "for-us-companies.html"}  # for-us-companies: English-only, US audience
 LANGS = ("ar", "ms", "zh")
 
 site_js = open(f"{D}/site.js").read()
@@ -195,7 +195,7 @@ sm = f"{D}/sitemap.xml"
 s = open(sm).read()
 s = re.sub(r"  <url><loc>https://wizz\.com\.my/(ar|ms|zh)/[^<]*</loc></url>\n", "", s)
 en = re.findall(r"<loc>(https://wizz\.com\.my/[^<]*)</loc>", s)
-extra = "".join(f"  <url><loc>{u.replace(SITE + '/', SITE + '/' + l + '/', 1)}</loc></url>\n" for l in LANGS for u in en)
+extra = "".join(f"  <url><loc>{u.replace(SITE + '/', SITE + '/' + l + '/', 1)}</loc></url>\n" for l in LANGS for u in en if u.rsplit('/', 1)[-1] not in SKIP)
 s = s.replace("</urlset>", extra + "</urlset>")
 open(sm, "w").write(s)
 print("translated pages:", len(pages), "x", len(LANGS))

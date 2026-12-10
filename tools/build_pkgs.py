@@ -581,6 +581,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "my_form_page
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "us_form_page.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "careers_page.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "partners_page.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "us_clients_page.py")).read())
 
 # ---------------- legal pages
 CO = "WIZZ SMART SERVICES SDN. BHD. (Registration No. 202501029005), B2-2-3, Publika, Solaris Dutamas, 50480 Kuala Lumpur, Malaysia"
