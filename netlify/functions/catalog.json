@@ -225,32 +225,32 @@
  },
  "my-starter": {
   "name": "Malaysia - Starter",
-  "amount": 990,
+  "amount": 1640,
   "currency": "USD",
   "fixed": {
-   "MYR": 4099
+   "MYR": 6799
   },
   "desc": "Includes: SSM incorporation fee included; Company secretary, 12 months; Registered address, 12 months; Constitution & company documents.",
   "image": "https://wizz.com.my/img/pay/my.png"
  },
  "my-business": {
   "name": "Malaysia - Business",
-  "amount": 1790,
+  "amount": 1930,
   "currency": "USD",
   "fixed": {
-   "MYR": 7499
+   "MYR": 7999
   },
   "desc": "Everything in Starter, plus: Bank account application support; Shopee / Lazada / TikTok Shop setup call; SST & licence check.",
   "image": "https://wizz.com.my/img/pay/my.png"
  },
  "my-complete": {
   "name": "Malaysia - Complete",
-  "amount": 4090,
+  "amount": 6020,
   "currency": "USD",
   "fixed": {
-   "MYR": 16999
+   "MYR": 24999
   },
-  "desc": "Everything in Business, plus: Resident director in Malaysia, 12 months; For owners with no director living in Malaysia; Director renewal: RM 9,999 a year.",
+  "desc": "Everything in Business, plus: Resident director in Malaysia, 12 months; For owners with no director living in Malaysia; Director renewal: RM 18,000 a year.",
   "image": "https://wizz.com.my/img/pay/my.png"
  },
  "addon-amazon": {

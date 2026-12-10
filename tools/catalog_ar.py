@@ -535,3 +535,21 @@ AR.update({
 "Director renewal: RM 9,999 a year": "تجديد خدمة المدير: 9,999 رينغيت سنوياً",
 "A foreign-owned Sdn Bhd needs at least one director resident in Malaysia. If you don't have one, choose Complete: it includes our resident director for 12 months.": "تحتاج الشركة المملوكة لأجانب إلى مدير واحد على الأقل مقيم في ماليزيا. إن لم يكن لديك، اختر الباقة الشاملة: فهي تشمل مديرنا المقيم لمدة 12 شهراً."
 })
+
+AR.update({
+"Director renewal: RM 18,000 a year": "تجديد خدمة المدير: 18,000 رينغيت سنوياً",
+"Government fees included for WRT and ESD; DBKL and Employment Pass fees paid separately": "تشمل الرسوم الحكومية لرخصة WRT وتسجيل ESD، أما رسوم بلدية كوالالمبور وتصريح العمل فتُدفع منفصلة",
+"DBKL fees paid separately, at cost": "رسوم البلدية تُدفع منفصلة بالتكلفة الفعلية",
+"Recruitment agency licence": "رخصة وكالة التوظيف",
+"Private employment agency licence (Ministry of Human Resources)": "رخصة وكالة توظيف خاصة (وزارة الموارد البشرية)",
+"Agency identification cards for 2 persons": "بطاقات تعريف الوكالة لشخصين",
+"Application, submission and follow-up": "إعداد الطلب وتقديمه ومتابعته",
+"Government fees paid separately, at cost": "الرسوم الحكومية تُدفع منفصلة بالتكلفة الفعلية",
+"Other business licences": "رخص تجارية أخرى",
+"CIDB, MOF and HRDF registration": "التسجيل في CIDB وMOF وHRDF",
+"Ministry of Health and manufacturing licences": "رخص وزارة الصحة ورخص التصنيع",
+"Trademark registration": "تسجيل العلامة التجارية",
+"MD status (MDEC) and MIDA applications": "طلبات MD status لدى MDEC وطلبات MIDA",
+"Business licences": "الرخص التجارية",
+"Licences and registrations your company may need to operate, handled by our licensing partners.": "الرخص والتسجيلات التي قد تحتاجها شركتك لتعمل، ويتولاها شركاؤنا المختصون بالترخيص."
+})
