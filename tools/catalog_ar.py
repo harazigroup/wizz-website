@@ -528,3 +528,10 @@ AR.update({
 })
 
 AR.update({"Every foreign-owned US LLC needs an EIN, even with no US business, because the IRS requires it for the yearly tax return. It's included in every US package.": "كل شركة LLC أمريكية يملكها أجنبي تحتاج إلى رقم EIN، حتى دون أي نشاط في أمريكا، لأن مصلحة الضرائب تشترطه للإقرار السنوي. وهو مشمول في جميع الباقات الأمريكية."})
+
+AR.update({
+"Resident director in Malaysia, 12 months": "مدير مقيم في ماليزيا لمدة 12 شهراً",
+"For owners with no director living in Malaysia": "للمُلّاك الذين ليس لديهم مدير مقيم في ماليزيا",
+"Director renewal: RM 9,999 a year": "تجديد خدمة المدير: 9,999 رينغيت سنوياً",
+"A foreign-owned Sdn Bhd needs at least one director resident in Malaysia. If you don't have one, choose Complete: it includes our resident director for 12 months.": "تحتاج الشركة المملوكة لأجانب إلى مدير واحد على الأقل مقيم في ماليزيا. إن لم يكن لديك، اختر الباقة الشاملة: فهي تشمل مديرنا المقيم لمدة 12 شهراً."
+})

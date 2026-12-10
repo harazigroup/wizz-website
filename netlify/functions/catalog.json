@@ -243,6 +243,16 @@
   "desc": "Everything in Starter, plus: Bank account application support; Shopee / Lazada / TikTok Shop setup call; SST & licence check.",
   "image": "https://wizz.com.my/img/pay/my.png"
  },
+ "my-complete": {
+  "name": "Malaysia - Complete",
+  "amount": 4090,
+  "currency": "USD",
+  "fixed": {
+   "MYR": 16999
+  },
+  "desc": "Everything in Business, plus: Resident director in Malaysia, 12 months; For owners with no director living in Malaysia; Director renewal: RM 9,999 a year.",
+  "image": "https://wizz.com.my/img/pay/my.png"
+ },
  "addon-amazon": {
   "name": "Amazon seller account application support",
   "amount": 500,
