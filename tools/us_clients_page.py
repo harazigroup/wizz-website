@@ -43,7 +43,7 @@ def uc_card(code, name, why, rows, note):
             f'{E("p", why)}<ul class="uc-rows">{lis}</ul>{E("p", note, "uc-note")}</article>')
 uc_cards = "".join(uc_card(*m) for m in uc_markets) + (
     f'<article class="uc-mkt uc-help night">{E("h3", "Not sure which market fits?")}'
-    f'{E("p", "Tell us what you sell and where your customers are. We'll compare the options, costs and timelines for you on a free call.")}'
+    f'{E("p", "Tell us what you sell and where your customers are. We'll compare the options, costs and timelines for you on a free call.")}<p class="uc-call">Or call us: <a href="tel:+15863101118">+1 586-310-1118</a></p>'
     f'<a class="btn solid us-red" href="{UC_WA}" target="_blank" rel="noopener"><span class="dot"></span><span>Book a free call</span></a></article>')
 
 uc_feats = [("agent", "Contract with a US company", "You sign with Wizz Smart Services LLC, a New Mexico company, under a written agreement."),
@@ -102,6 +102,7 @@ uc_body = f'''<section class="page-hero night us-hero">
         <li>{CHECK}<span>Fixed prices in USD</span></li>
         <li>{CHECK}<span>Local partners in every market</span></li>
         <li>{CHECK}<span>Most steps done remotely</span></li>
+        <li>{CHECK}<span>US phone: <a href="tel:+15863101118" class="ltr">+1 586-310-1118</a></span></li>
       </ul>
     </div>
     <div class="us-kit" aria-hidden="true">
@@ -147,6 +148,7 @@ uc_body = f'''<section class="page-hero night us-hero">
     {E("p", "Tell us where you want to grow. We'll recommend a structure and send a fixed USD proposal within 2 business days.")}
     <div class="us-cta">
       <a class="btn solid us-red" href="{UC_WA}" target="_blank" rel="noopener"><span class="dot"></span><span>Chat on WhatsApp</span></a>
+      <a class="btn ghost us-ghost" href="tel:+15863101118"><span>Call +1 586-310-1118</span></a>
       <a class="btn ghost us-ghost" href="mailto:info@wizz.com.my?subject=Expansion%20inquiry%20from%20a%20US%20company"><span>Email info@wizz.com.my</span></a>
     </div>
   </div>
@@ -170,7 +172,7 @@ US_CSS += """
 .uc-rows{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--line)}
 .uc-rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .uc-rows b{font:800 15px var(--mono);white-space:nowrap}
-.uc-help{background:var(--ink,#16181d);color:#fff;border-color:transparent;justify-content:center}.uc-help p{color:rgba(255,255,255,.78)}.uc-help .btn{align-self:flex-start;margin-top:6px}
+.uc-help{background:var(--ink,#16181d);color:#fff;border-color:transparent;justify-content:center}.uc-help p{color:rgba(255,255,255,.78)}.uc-call a{color:#fff;font-weight:700}.uc-help .btn{align-self:flex-start;margin-top:6px}
 .uc-note{font-size:13.5px;color:var(--muted);margin-top:auto!important}
 @media (max-width:1000px){.uc-mkts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.uc-mkts{grid-template-columns:1fr}}

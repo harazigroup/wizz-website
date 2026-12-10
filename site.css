@@ -1119,7 +1119,7 @@ input[type=date]{min-height:45px}
 .uc-rows{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--line)}
 .uc-rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .uc-rows b{font:800 15px var(--mono);white-space:nowrap}
-.uc-help{background:var(--ink,#16181d);color:#fff;border-color:transparent;justify-content:center}.uc-help p{color:rgba(255,255,255,.78)}.uc-help .btn{align-self:flex-start;margin-top:6px}
+.uc-help{background:var(--ink,#16181d);color:#fff;border-color:transparent;justify-content:center}.uc-help p{color:rgba(255,255,255,.78)}.uc-call a{color:#fff;font-weight:700}.uc-help .btn{align-self:flex-start;margin-top:6px}
 .uc-note{font-size:13.5px;color:var(--muted);margin-top:auto!important}
 @media (max-width:1000px){.uc-mkts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.uc-mkts{grid-template-columns:1fr}}
