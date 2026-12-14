@@ -167,3 +167,4 @@ Catch-up queue at 12:30 MYT daily (cover themes: 20 light, 21 dark, 22 light, 23
 - 2026-12-04 · Jumaat Mubarak (At-Talaq 65:2-3, emerald, sent for manual posting)
 - 2026-12-09 · Topic 26, Pakistan private limited company: security clearance for foreign shareholders (blog + carousel, Instagram light / TikTok light cover, scheduled for 14 Dec 20:30 MYT on both)
 - 2026-12-11 · Jumaat Mubarak (Ash-Sharh 94:5-6, dusk, scheduled 11 Dec 10:00 MYT on Instagram and TikTok)
+- 2026-12-14 · Topic 27, FDA facility registration and US Agent for food and supplement sellers (blog + carousel, Instagram dark / TikTok dark cover, scheduled for 15 Dec 20:30 MYT on both)
