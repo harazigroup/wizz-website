@@ -4,8 +4,11 @@ Used by the weekly content task. Every Sunday it prepares the next week's posts 
 
 ## Rules (always)
 - **English only** on TikTok and Instagram, except the Friday Jumaat Mubarak post (Malay + Arabic, see below).
-- Carousels are rendered with `tools/social/carousel.py`: 1080×1920, 5–7 slides, cover + 3–5 content slides + CTA slide.
+- Carousels are rendered with `tools/social/carousel.py`: 5–7 slides, cover + 3–5 content slides + CTA slide.
   The renderer enforces TikTok's safe area. If it fails, shorten the copy. Never shrink the type.
+- **Render every carousel twice from the same spec:** without a flag for **TikTok** (1080×1920), and with `--feed` for
+  **Instagram, Facebook and Threads** (1080×1350, files named `…-feed-01.png`). Never post the 9:16 set to Instagram:
+  Meta cannot boost a carousel that contains full-screen 9:16 images ("Post can't be boosted", Dec 2026), so those posts can't become ads.
 - Alternate light and dark covers across the week so the profile grid stays checkerboard (light, dark, light…).
 - One idea per carousel. Short lines. Facts must match the website (prices, timelines, what is included).
 - Prices come from the website catalogue (`tools/catalog.py`). Show ringgit first for packages that are set in ringgit.
@@ -28,7 +31,7 @@ On Monday and Wednesday one topic becomes:
 1. A **blog article** in English, Arabic, Malay and Chinese (Simplified), added with `python3 tools/new_post.py post.json` (rebuilds the site; push to deploy).
 2. A **carousel** (5–7 slides) built from the same article, ending with a CTA to the article or the matching package page.
 3. **Captions** for Instagram and TikTok.
-4. If a Postiz key is saved (admin page → Settings), the carousel is **scheduled** on Instagram and TikTok for 20:30 Malaysia time.
+4. If a Postiz key is saved (admin page → Settings), the carousel is **scheduled** on Instagram (the `--feed` 4:5 set) and TikTok (the 9:16 set) for 20:30 Malaysia time.
    Otherwise the slides and captions are sent to the owner to post by hand.
 On Fridays, also write 2 talking-video scripts for Arkan for the coming week (30–60 s each).
 

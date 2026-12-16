@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Wizz TikTok/Instagram carousel renderer (1080x1920, English only).
 
-Usage:  python3 tools/social/carousel.py spec.json out_dir [--reel]
+Usage:  python3 tools/social/carousel.py spec.json out_dir [--reel | --feed]
         --reel renders the slides for a video (no "Swipe" label, no page counter); then run reel.py.
+        --feed renders 1080x1350 (4:5) slides for Instagram, Facebook and Threads feeds. Meta cannot boost
+               carousels with full-screen 9:16 images, so always post the --feed set there; 9:16 is for TikTok only.
 Setup once: cd tools/social && npm install   (fonts)   ·   Playwright with Chromium must be available.
 
 Every slide keeps TikTok's safe area clear: 300px top (search bar), ~560px bottom (caption, buttons),
@@ -80,6 +82,14 @@ def rich(t):  # escape, then allow <r>…</r> for red words
     return re.sub(r"&lt;r&gt;(.*?)&lt;/r&gt;", r'<span class="red">\1</span>', html.escape(t))
 
 REEL = False
+FEED = False  # 1080x1350 for Instagram/Facebook/Threads feeds (boostable)
+FEED_CSS = """
+body{width:1080px;height:1350px}
+.s{width:1080px;height:1350px;padding:90px 100px 0 100px}
+.top{margin-bottom:44px}
+.swipe{left:100px;bottom:80px}
+.shot{max-width:880px;max-height:640px}
+"""
 
 def slide_html(s, i, n, k):
     top = (f'<div class="top"><div class="brand"><svg class="logo" viewBox="330 428 420 204">{LOGO}</svg>'
@@ -117,25 +127,27 @@ async def main(spec_path, out):
     os.makedirs(out, exist_ok=True)
     slides, n, k, bad = spec["slides"], len(spec["slides"]), 0, []
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1080, "height": 1350 if FEED else 1920})
         for i, s in enumerate(slides, 1):
             if s["kind"] in ("list", "cards"): k += 1
             theme = s.get("theme") or ("dark" if s["kind"] == "cta" else "light")
-            doc = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="s {theme}">{slide_html(s, i, n, k)}</div></body></html>'
+            doc = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{FEED_CSS if FEED else ""}</style></head><body><div class="s {theme}">{slide_html(s, i, n, k)}</div></body></html>'
             path = f"{out}/.slide.html"; open(path, "w").write(doc)
             await pg.goto("file://" + path); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(150)
             low = await pg.evaluate("Math.max(...[...document.querySelectorAll('.s > *:not(.swipe)')].map(e=>e.getBoundingClientRect().bottom))")
-            wide = await pg.evaluate("[...document.querySelectorAll('.s *')].some(e=>e.getBoundingClientRect().right>1080-150)")
-            f = f'{out}/{spec["name"]}-{i:02d}.png'
+            wide = await pg.evaluate(f"[...document.querySelectorAll('.s *')].some(e=>e.getBoundingClientRect().right>{1080-90 if FEED else 1080-150})")
+            f = f'{out}/{spec["name"]}{"-feed" if FEED else ""}-{i:02d}.png'
             await pg.screenshot(path=f)
-            if low > SAFE_BOTTOM: bad.append(f"slide {i}: text reaches {int(low)}px (limit {SAFE_BOTTOM}), shorten it")
+            limit = 1350 - 150 if FEED else SAFE_BOTTOM  # feed: keep clear of the Swipe label
+            if low > limit: bad.append(f"slide {i}: text reaches {int(low)}px (limit {limit}), shorten it")
             if wide: bad.append(f"slide {i}: text too close to the right edge")
-            print(f, "ok" if low <= SAFE_BOTTOM and not wide else "CHECK")
+            print(f, "ok" if low <= limit and not wide else "CHECK")
         os.remove(f"{out}/.slide.html")
         await b.close()
     if bad: raise SystemExit("Safe-area problems:\n  " + "\n  ".join(bad))
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--reel"]
+    args = [a for a in sys.argv[1:] if a not in ("--reel", "--feed")]
     REEL = "--reel" in sys.argv
+    FEED = "--feed" in sys.argv
     asyncio.run(main(args[0], args[1]))
