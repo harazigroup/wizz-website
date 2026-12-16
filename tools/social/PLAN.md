@@ -125,6 +125,16 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 34. Singapore company for regional trade: what you need to prepare (countries.html)
 35. Egypt company setup for foreign founders (countries.html)
 36. Preparing a strong Wise, Payoneer or Stripe application (what the provider decides)
+37. Switching your US registered agent to Wizz: what changes and what stays the same
+38. Missed Form 5472 filings: catching up with late US tax returns
+39. US branch registration for an existing foreign company: when it fits better than a new LLC
+40. US LLC with 2+ owners: Form 1065 and K-1s explained
+41. EIN standard or express: what the difference really is
+42. Established company in Egypt: what an acquisition includes (countries.html)
+43. Business bank or payment account application, per provider: what we prepare
+44. Amazon seller account application: the documents Amazon usually asks for
+45. Delaware's yearly tax from 2026: what LLC owners should budget for (usa.html)
+46. Estonia OÜ or UK Ltd for EU-facing digital services
 
 ## Posting queue
 Posting is automatic through Postiz (Instagram "Wizz Smart Services", TikTok "wizz.com.my"; never X). Images go to the "social" branch, then Supabase private.postiz_post() schedules them (see the scheduled task's "How to publish").
@@ -168,3 +178,4 @@ Catch-up queue at 12:30 MYT daily (cover themes: 20 light, 21 dark, 22 light, 23
 - 2026-12-09 · Topic 26, Pakistan private limited company: security clearance for foreign shareholders (blog + carousel, Instagram light / TikTok light cover, scheduled for 14 Dec 20:30 MYT on both)
 - 2026-12-11 · Jumaat Mubarak (Ash-Sharh 94:5-6, dusk, scheduled 11 Dec 10:00 MYT on Instagram and TikTok)
 - 2026-12-14 · Topic 27, FDA facility registration and US Agent for food and supplement sellers (blog + carousel, Instagram dark / TikTok dark cover, scheduled for 15 Dec 20:30 MYT on both)
+- 2026-12-16 · Topic 28, US label review: Supplement Facts and claims before selling in the US (blog + carousel, Instagram light / TikTok light cover, scheduled for 16 Dec 20:30 MYT on both)
