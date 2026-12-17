@@ -33,6 +33,16 @@ On Monday and Wednesday one topic becomes:
 3. **Captions** for Instagram and TikTok.
 4. If a Postiz key is saved (admin page → Settings), the carousel is **scheduled** on Instagram (the `--feed` 4:5 set) and TikTok (the 9:16 set) for 20:30 Malaysia time.
    Otherwise the slides and captions are sent to the owner to post by hand.
+5. **Instagram story with every post (owner's rule, Dec 2026):** each time a post is scheduled on Instagram (carousel, offer post
+   or Jumaat post), also schedule an Instagram **story** 30 minutes later with `{"post_type":"story","__type":"instagram-standalone"}`.
+   Use the 9:16 image: the TikTok cover (slide 01) for carousels, the 1080×1920 image for Jumaat, and for a single 4:5 offer
+   post the same image centred on a 1080×1920 canvas in the slide's background colour. Story text: one short line (offer + link).
+
+## Offer posts (paid ads)
+- One price-led offer post a week besides the educational posts: a single 4:5 image (1080×1350), one service, one price from the
+  catalogue, "Message us on WhatsApp" + the package page, and fine print with the company name, yearly costs and "approved by the
+  providers, not guaranteed". The owner boosts it as a click-to-WhatsApp ad. Same compliance rules as everything else.
+- Log: 2026-12-19 · US LLC Starter RM 1,299 (light, Instagram post 21:00 MYT + story 21:30 MYT)
 On Fridays, also write 2 talking-video scripts for Arkan for the coming week (30–60 s each).
 
 ## Friday post (Jumaat Mubarak)
