@@ -42,7 +42,9 @@ On Monday and Wednesday one topic becomes:
 - One price-led offer post a week besides the educational posts: a single 4:5 image (1080×1350), one service, one price from the
   catalogue, "Message us on WhatsApp" + the package page, and fine print with the company name, yearly costs and "approved by the
   providers, not guaranteed". The owner boosts it as a click-to-WhatsApp ad. Same compliance rules as everything else.
-- Log: 2026-12-19 · US LLC Starter RM 1,299 (light, Instagram post 21:00 MYT + story 21:30 MYT)
+- Post every offer on TikTok too, as a photo post with the 9:16 version (DIRECT_POST, same caption, title max 90 chars),
+  at the same time as the Instagram post. TikTok isn't boosted unless the owner asks.
+- Log: 2026-12-19 · US LLC Starter RM 1,299 (light, Instagram post 21:00 MYT + story 21:30 MYT; TikTok photo post 22:30 MYT)
 On Fridays, also write 2 talking-video scripts for Arkan for the coming week (30–60 s each).
 
 ## Friday post (Jumaat Mubarak)
