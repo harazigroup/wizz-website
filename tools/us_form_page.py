@@ -37,10 +37,10 @@ UTX = [
  ("Yes", "نعم", "Ya", "是"),
  ("No", "لا", "Tidak", "否"),
  ("Not sure yet", "لم أحدد بعد", "Belum pasti", "尚未确定"),
- ("Bank and payment accounts (Wise, Payoneer, Stripe and others) are approved by each provider under its own rules and country list. We help with the application but can't guarantee approval.",
-  "الحسابات البنكية وحسابات الدفع (Wise وPayoneer وStripe وغيرها) يوافق عليها كل مزوّد وفق شروطه وقائمة الدول لديه. نساعدك في الطلب لكن لا نضمن الموافقة.",
-  "Akaun bank dan pembayaran (Wise, Payoneer, Stripe dan lain-lain) diluluskan oleh setiap penyedia mengikut peraturan dan senarai negaranya sendiri. Kami membantu permohonan tetapi tidak dapat menjamin kelulusan.",
-  "银行和收款账户（Wise、Payoneer、Stripe 等）由各服务商按其自身规则和国家名单审批。我们协助申请，但无法保证获批。"),
+ ("Bank and payment accounts (Wise, Payoneer, Airwallex, Stripe and others) are approved by each provider under its own rules and country list. We help with the application but can't guarantee approval.",
+  "الحسابات البنكية وحسابات الدفع (Wise وPayoneer وAirwallex وStripe وغيرها) يوافق عليها كل مزوّد وفق شروطه وقائمة الدول لديه. نساعدك في الطلب لكن لا نضمن الموافقة.",
+  "Akaun bank dan pembayaran (Wise, Payoneer, Airwallex, Stripe dan lain-lain) diluluskan oleh setiap penyedia mengikut peraturan dan senarai negaranya sendiri. Kami membantu permohonan tetapi tidak dapat menjamin kelulusan.",
+  "银行和收款账户（Wise、Payoneer、Airwallex、Stripe 等）由各服务商按其自身规则和国家名单审批。我们协助申请，但无法保证获批。"),
  ("Owners (members)", "المالكون (الشركاء)", "Pemilik (ahli)", "所有者（成员）"),
  ("Number of owners", "عدد المالكين", "Bilangan pemilik", "所有者人数"),
  ("Owner", "المالك", "Pemilik", "所有者"),
@@ -111,7 +111,7 @@ uf_form = f'''<form id="ufForm" class="mf-form" novalidate>
       <div>{_ml("uf_web", "Website or social media page (optional)")}<input id="uf_web" dir="ltr" maxlength="200"></div>
       <div class="full">{_ml("uf_bank", "Do you need a business bank or payment account?")}<select id="uf_bank" required>{CHOOSE}{_opts(US_YN)}</select></div>
     </div>
-    {T("p", "Bank and payment accounts (Wise, Payoneer, Stripe and others) are approved by each provider under its own rules and country list. We help with the application but can't guarantee approval.", "mf-hint")}
+    {T("p", "Bank and payment accounts (Wise, Payoneer, Airwallex, Stripe and others) are approved by each provider under its own rules and country list. We help with the application but can't guarantee approval.", "mf-hint")}
   </fieldset>
   <fieldset class="mf-sec">{_leg(5, "Owners (members)")}
     <div class="mf-g">

@@ -54,8 +54,8 @@ USAR = {
    "يستلم الوكيل المسجّل في ولايتك البريد الرسمي والإشعارات القانونية الخاصة بشركتك.",
  "A US mailing address for your company, with scans of the letters you receive.":
    "عنوان بريدي أمريكي لشركتك، مع نسخ ممسوحة ضوئياً من الرسائل التي تصلك.",
- "We prepare and submit applications to providers such as Wise, Payoneer and Stripe. Each provider makes its own decision.":
-   "نجهّز ونقدّم الطلبات لدى مزوّدين مثل Wise وPayoneer وStripe. ولكل مزوّد قراره الخاص.",
+ "We prepare and submit applications to providers such as Wise, Payoneer, Airwallex and Stripe. Each provider makes its own decision.":
+   "نجهّز ونقدّم الطلبات لدى مزوّدين مثل Wise وPayoneer وAirwallex وStripe. ولكل مزوّد قراره الخاص.",
  "Yearly compliance": "الالتزامات السنوية",
  "Form 5472 and pro-forma 1120, the state annual report and reminders, so your company stays in good standing.":
    "نموذج 5472 ونموذج 1120 الشكلي، والتقرير السنوي للولاية مع التذكيرات، لتبقى شركتك في وضع قانوني سليم.",
@@ -144,8 +144,8 @@ USAR = {
  "It depends on your activity, where you live and where your customers are. Every foreign-owned LLC files a yearly IRS return: Form 5472 for a single owner, required even with no activity, or Form 1065 for 2+ owners. We file it from $399 a year, and the Complete package covers the first year. For tax advice we refer you to a qualified tax professional.":
    "يعتمد ذلك على نشاطك ومكان إقامتك ومكان عملائك. كل شركة LLC يملكها أجنبي تقدّم إقراراً سنوياً لمصلحة الضرائب الأمريكية: النموذج 5472 للمالك الواحد، وهو مطلوب حتى دون نشاط، أو النموذج 1065 لمالكين أو أكثر. نتولى تقديمه ابتداءً من $399 سنوياً، والباقة الكاملة تشمل السنة الأولى. وللاستشارات الضريبية نحيلك إلى مستشار ضريبي مؤهل.",
  "Will I get a US bank account and Stripe?": "هل سأحصل على حساب بنكي أمريكي وعلى Stripe؟",
- "We prepare and submit complete applications to suitable providers such as Wise, Payoneer and Stripe. Approval is always the provider's decision, based on their own checks, so no one can guarantee it.":
-   "نجهّز ونقدّم طلبات كاملة لدى مزوّدين مناسبين مثل Wise وPayoneer وStripe. والموافقة دائماً قرار المزوّد بناءً على فحوصاته الخاصة، لذلك لا يمكن لأحد أن يضمنها.",
+ "We prepare and submit complete applications to suitable providers such as Wise, Payoneer, Airwallex and Stripe. Approval is always the provider's decision, based on their own checks, so no one can guarantee it.":
+   "نجهّز ونقدّم طلبات كاملة لدى مزوّدين مناسبين مثل Wise وPayoneer وAirwallex وStripe. والموافقة دائماً قرار المزوّد بناءً على فحوصاته الخاصة، لذلك لا يمكن لأحد أن يضمنها.",
  "Does a US company give me a visa or residency?": "هل تمنحني الشركة الأمريكية تأشيرة أو إقامة؟",
  "No. Forming a company does not give you a visa, residency or the right to work in the US. Immigration is a separate process.":
    "لا. تأسيس شركة لا يمنحك تأشيرة أو إقامة أو حق العمل في أمريكا. الهجرة إجراء منفصل تماماً.",
@@ -220,7 +220,7 @@ feats = [("llc", "LLC formation", "We file your LLC with the state and prepare y
          ("ein", "EIN (US tax ID)", "We apply to the IRS for your Employer Identification Number. You don't need an SSN or ITIN."),
          ("agent", "Registered agent", "A registered agent in your state receives official mail and legal notices for your company."),
          ("addr", "US business address", "A US mailing address for your company, with scans of the letters you receive."),
-         ("bank", "Bank & payment applications", "We prepare and submit applications to providers such as Wise, Payoneer and Stripe. Each provider makes its own decision."),
+         ("bank", "Bank & payment applications", "We prepare and submit applications to providers such as Wise, Payoneer, Airwallex and Stripe. Each provider makes its own decision."),
          ("cal", "Yearly compliance", "Form 5472 and pro-forma 1120, the state annual report and reminders, so your company stays in good standing.")]
 feat_html = "".join(f'<article class="us-feat">{icon(k)}{T("h3", h)}{T("p", p)}</article>' for k, h, p in feats)
 
@@ -277,7 +277,7 @@ faqs = [("Do I need to be a US citizen or live in the US?", "No. Non-residents c
         ("What do you need from me?", "A copy of your passport, your full residential address, your national ID number, a few company name choices and a short description of your business."),
         ("How long does it take?", "The LLC is usually filed within 1 to 3 business days after our checks. The EIN usually follows 2 to 3 days after the company is incorporated. Bank and payment accounts depend on each provider."),
         ("Do I need an EIN if my company won't do business in the US?", "Yes. A US LLC owned by a non-resident must file a yearly return with the IRS, even if it has no US customers or income, and that return needs an EIN. Banks, Stripe, Amazon and other payment and marketplace providers also ask for it. Your EIN is included in every US package."),
-        ("Will I get a US bank account and Stripe?", "We prepare and submit complete applications to suitable providers such as Wise, Payoneer and Stripe. Approval is always the provider's decision, based on their own checks, so no one can guarantee it."),
+        ("Will I get a US bank account and Stripe?", "We prepare and submit complete applications to suitable providers such as Wise, Payoneer, Airwallex and Stripe. Approval is always the provider's decision, based on their own checks, so no one can guarantee it."),
         ("Does a US company give me a visa or residency?", "No. Forming a company does not give you a visa, residency or the right to work in the US. Immigration is a separate process."),
         ("Can I add a partner to my LLC later?", "Yes. We prepare the amended operating agreement, check your state's rules, coordinate the new EIN and help update your bank and payment accounts. Your yearly filings change to a partnership return, so we also point you to a US tax adviser. Ask us for a quote."),
         ("What taxes will I pay?", "It depends on your activity, where you live and where your customers are. Every foreign-owned LLC files a yearly IRS return: Form 5472 for a single owner, required even with no activity, or Form 1065 for 2+ owners. We file it from $399 a year, and the Complete package covers the first year. For tax advice we refer you to a qualified tax professional."),
