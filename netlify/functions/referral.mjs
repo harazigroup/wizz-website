@@ -69,7 +69,7 @@ export default async (req) => {
     const lang = ["ar", "ms"].includes(d.lang) ? d.lang : "en";
     const v = { name: s("name", 120), email: s("email").toLowerCase(), phone: s("phone", 60), country: s("country", 80),
                 payout_method: s("payout_method", 40), payout_details: s("payout_details", 300), lang };
-    if (!v.name || !emailOk(v.email)) return json(400, { error: "missing_fields" });
+    if (!v.name || !emailOk(v.email) || v.phone.replace(/\D/g, "").length < 7 || !v.country) return json(400, { error: "missing_fields" });
     let res;
     try { res = String(await rpc("server_referral_signup", { p_data: v })); } catch (e) { console.error(e); return json(502, { error: "unavailable" }); }
     const [state, code] = res.split("|");
