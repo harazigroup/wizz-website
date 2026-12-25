@@ -197,3 +197,4 @@ Catch-up queue at 12:30 MYT daily (cover themes: 20 light, 21 dark, 22 light, 23
 - 2026-12-18 · Jumaat Mubarak (Ar-Ra'd 13:28, night, scheduled 18 Dec 10:00 MYT on Instagram and TikTok + Instagram story 10:30 MYT)
 - 2026-12-21 · Topic 29, Form 5472 and the pro-forma 1120: the yearly filing every foreign-owned LLC must make (blog + carousel, Instagram dark / TikTok dark cover, scheduled for 21 Dec 20:30 MYT on both + Instagram story 21:00 MYT)
 - 2026-12-23 · Topic 30, UK VAT registration: when your Ltd needs it and what we handle (blog + carousel, Instagram light / TikTok dark cover, scheduled for 23 Dec 20:30 MYT on both + Instagram story 21:00 MYT; TikTok dark because the 21 Dec TikTok post failed in Postiz, so the last TikTok carousel is 16 Dec light)
+- 2026-12-25 · Jumaat Mubarak (Ibrahim 14:7, emerald, scheduled 25 Dec 10:00 MYT on Instagram and TikTok + Instagram story 10:30 MYT)
