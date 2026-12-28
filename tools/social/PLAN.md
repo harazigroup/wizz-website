@@ -42,7 +42,7 @@ On Monday and Wednesday one topic becomes:
 - One price-led offer post a week besides the educational posts: a single 4:5 image (1080×1350), one service, one price from the
   catalogue, "Message us on WhatsApp" + the package page, and fine print with the company name, yearly costs and "approved by the
   providers, not guaranteed". The owner boosts it as a click-to-WhatsApp ad. Same compliance rules as everything else.
-- Post every offer on TikTok too, as a photo post with the 9:16 version (DIRECT_POST, same caption, title max 90 chars),
+- Post every offer on TikTok too, as a photo post with the 9:16 version (DIRECT_POST, same caption, title max 40 chars),
   at the same time as the Instagram post. TikTok isn't boosted unless the owner asks.
 - Log: 2026-12-19 · US LLC Starter RM 1,299 (light, Instagram post 21:00 MYT + story 21:30 MYT; TikTok photo post 22:30 MYT)
 On Fridays, also write 2 talking-video scripts for Arkan for the coming week (30–60 s each).
@@ -153,7 +153,9 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 
 ## Posting queue
 Posting is automatic through Postiz (Instagram "Wizz Smart Services", TikTok "wizz.com.my"; never X). Images go to the "social" branch, then Supabase private.postiz_post() schedules them (see the scheduled task's "How to publish").
-Catch-up queue at 12:30 MYT daily (cover themes: 20 light, 21 dark, 22 light, 23 dark, 24 light, 25 dark). Reels are ignored for the grid order. Instagram: 20 Canada (light, posted by hand), then 21 (9 Dec, dark), 22 (10 Dec, light), 23 (11 Dec, dark), 24 (12 Dec, light), 25 (13 Dec, dark). TikTok: 20 (8 Dec, light), 21 (9 Dec, dark), 22 (10 Dec, light), 23 (11 Dec, dark), 24 (12 Dec, light), 25 (13 Dec, dark). Grid rule: carousel covers must strictly alternate light/dark on each platform (reels and Jumaat posts don't count). New carousels go out at 20:30 MYT on the day after the last queued carousel on that platform, with the opposite cover theme.
+Catch-up queue at 12:30 MYT daily (cover themes: 20 light, 21 dark, 22 light, 23 dark, 24 light, 25 dark). Reels are ignored for the grid order. Instagram: 20 Canada (light, posted by hand), then 21 (9 Dec, dark), 22 (10 Dec, light), 23 (11 Dec, dark), 24 (12 Dec, light), 25 (13 Dec, dark). TikTok: 20 (8 Dec, light), 21 (9 Dec, dark), 22 (10 Dec, light), 23 (11 Dec, dark), 24 (12 Dec, light), 25 (13 Dec, dark). Grid rule: covers must strictly alternate light/dark on each platform. Jumaat Mubarak posts count as DARK covers (so the carousel after a Friday post is light); posts in state ERROR never count (they are not on the grid); reels are ignored. New carousels go out at 20:30 MYT on the first day after the latest post queued on that platform, with the opposite cover theme.
+TikTok titles: 40 characters or fewer, no emojis (57–60-character titles failed with "The request parameter type is incorrect", Dec 2026).
+Failed-post check (every run, before scheduling): a carousel in ERROR on one platform and PUBLISHED on the other is republished on the failed platform (title ≤ 40 chars, same images and caption) only if nothing has been published or queued there after it; otherwise it is not republished and is reported to the owner.
 
 ## Used topics
 - 2026-10-12 · UK company without living in the UK (posted)
@@ -198,3 +200,4 @@ Catch-up queue at 12:30 MYT daily (cover themes: 20 light, 21 dark, 22 light, 23
 - 2026-12-21 · Topic 29, Form 5472 and the pro-forma 1120: the yearly filing every foreign-owned LLC must make (blog + carousel, Instagram dark / TikTok dark cover, scheduled for 21 Dec 20:30 MYT on both + Instagram story 21:00 MYT)
 - 2026-12-23 · Topic 30, UK VAT registration: when your Ltd needs it and what we handle (blog + carousel, Instagram light / TikTok dark cover, scheduled for 23 Dec 20:30 MYT on both + Instagram story 21:00 MYT; TikTok dark because the 21 Dec TikTok post failed in Postiz, so the last TikTok carousel is 16 Dec light)
 - 2026-12-25 · Jumaat Mubarak (Ibrahim 14:7, emerald, scheduled 25 Dec 10:00 MYT on Instagram and TikTok + Instagram story 10:30 MYT)
+- 2026-12-28 · Topic 31, Canada Starter vs Business: Business Number, GST/HST and Amazon.ca readiness (blog + carousel, Instagram light / TikTok light cover, scheduled for 28 Dec 20:30 MYT on both + Instagram story 21:00 MYT; 21 Dec TikTok post failed, not republished)
