@@ -103,6 +103,11 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 - 2026-12-06 · What you need: US LLC checklist (passport, residential address, ownership shares; from RM 1,299)
 - 2026-12-07 · MM2H and company formation: two different things (offline fallback voice; Higgsfield daily limit)
 
+## Priority topics (owner's request, 28 Dec 2026): use these BEFORE the Backlog, then mark them used
+1. **China (Beijing) company, free registration + free registered address** (Post A carousel; blog already published 28 Dec 2026: wizz.com.my/blog-china-beijing-company.html, so no new blog). Facts ONLY from that article: 100% foreign ownership (WFOE); no fixed minimum capital for most activities, paid in within 5 years; 5% effective CIT for small low-profit companies to 31 Dec 2027; FREE = Wizz registration service + registered address in Huairou District, Beijing; NOT free = notarisation/legalisation, translation, government fees if any, physical office, bank account (bank decides). Compliance: no visa/residency from a company; some activities closed to foreigners; approvals not guaranteed. Offer line for the cover: "China (Beijing) company registration · free registration + address". Never name the Beijing partner office or show its contacts. CTA: wizz.com.my/blog-china-beijing-company.html + WhatsApp.
+2. **Quick post (Post B): "What you get free when you open a company in Beijing"** – checklist slide (free: registration, Huairou registered address; you choose: your own accountant or ours; not included: notarisation, translation, bank account). Same rules as above.
+3. **Quick post (Post B): "China company FAQ"** – Can I own 100%? (yes, WFOE) · Do I need to visit China? (we confirm per case, don't promise) · Does it give me a visa? (no) · Can I use my own accountant? (yes).
+
 ## Backlog (take the next unused topics, then mark them used with the date)
 1. US LLC vs UK Ltd: which fits your business? (blog: blog-llc-or-ltd.html)
 2. 3 reasons Stripe or a bank rejects a new company, and how to prepare (blog-payment-approval.html)
