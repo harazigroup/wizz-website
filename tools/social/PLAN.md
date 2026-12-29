@@ -1,6 +1,6 @@
 # Wizz social content playbook
 
-Used by the weekly content task. Every Sunday it prepares the next week's posts for TikTok and Instagram (@wizz.com.my).
+Used by the DAILY content task (owner's rule, Dec 2026): every day, on Instagram and TikTok, TWO posts and ONE story.
 
 ## Rules (always)
 - **English only** on TikTok and Instagram, except the Friday Jumaat Mubarak post (Malay + Arabic, see below).
@@ -24,7 +24,22 @@ Used by the weekly content task. Every Sunday it prepares the next week's posts 
 - **Captions:** short, under 500 characters (Instagram can't share longer captions to Threads). Hook line, link, WhatsApp, 5–8 hashtags. Don't repeat what the slides already say.
 - CTA slide: `wizz.com.my/<page>` + `WhatsApp +60 11-2447 7685`, with one line of fine print.
 
-## Posting routine (Monday, Wednesday, Friday at 08:47 MYT)
+## Daily schedule (owner's rule, Dec 2026; this overrides anything below that disagrees)
+- **Post A, 12:30 MYT (04:30 UTC):** Mon & Wed = blog article (EN/AR/MS/ZH) + matching carousel. Tue, Thu, Sat, Sun = a topic
+  carousel from the Backlog without a new blog; CTA to the most relevant existing page or blog post. Friday = the Jumaat Mubarak
+  post instead, at 10:00 MYT (02:00 UTC).
+- **Story, 13:00 MYT (05:00 UTC), Instagram only** (Friday: Jumaat story 10:30 MYT). TikTok stories can't be posted through Postiz.
+- **Post B, 20:30 MYT (12:30 UTC), every day incl. Friday:** a short quick-post carousel (cover + 2–4 slides + CTA) from "Quick posts".
+- If a slot has passed, use the next free time at least 15 min ahead, keeping the order A → story → B; never schedule before or
+  between posts already queued on that platform.
+- Grid: each platform alternates light/dark strictly. Post A = opposite of the latest queued/published post on that platform
+  (Jumaat = dark; ERROR posts and stories don't count); Post B = opposite of Post A.
+- No reels or videos until the owner sets them up again. Never post to X or any other channel.
+- **Story format:** one 1080×1920 image rendered with `carousel.py --reel` from a one-slide spec (a dark `cta` slide: eyebrow,
+  short title, the link button `wizz.com.my/<slug>` + WhatsApp, one fine-print line). Caption: one short line + link.
+  Settings `{"post_type":"story"}`.
+
+## Posting routine (older weekly routine; the daily schedule above wins where they differ)
 **Friday is different:** no blog or carousel. Post a "Jumaat Mubarak / جمعة مباركة" image instead (see "Friday post" below).
 
 On Monday and Wednesday one topic becomes:
@@ -104,9 +119,31 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 - 2026-12-07 · MM2H and company formation: two different things (offline fallback voice; Higgsfield daily limit)
 
 ## Priority topics (owner's request, 28 Dec 2026): use these BEFORE the Backlog, then mark them used
-1. **China (Beijing) company, free registration + free registered address** (Post A carousel; blog already published 28 Dec 2026: wizz.com.my/blog-china-beijing-company.html, so no new blog). Facts ONLY from that article: 100% foreign ownership (WFOE); no fixed minimum capital for most activities, paid in within 5 years; 5% effective CIT for small low-profit companies to 31 Dec 2027; FREE = Wizz registration service + registered address in Huairou District, Beijing; NOT free = notarisation/legalisation, translation, government fees if any, physical office, bank account (bank decides). Compliance: no visa/residency from a company; some activities closed to foreigners; approvals not guaranteed. Offer line for the cover: "China (Beijing) company registration · free registration + address". Never name the Beijing partner office or show its contacts. CTA: wizz.com.my/blog-china-beijing-company.html + WhatsApp.
-2. **Quick post (Post B): "What you get free when you open a company in Beijing"** – checklist slide (free: registration, Huairou registered address; you choose: your own accountant or ours; not included: notarisation, translation, bank account). Same rules as above.
+1. **[USED 2026-12-29, Post A]** **China (Beijing) company, free registration + free registered address** (Post A carousel; blog already published 28 Dec 2026: wizz.com.my/blog-china-beijing-company.html, so no new blog). Facts ONLY from that article: 100% foreign ownership (WFOE); no fixed minimum capital for most activities, paid in within 5 years; 5% effective CIT for small low-profit companies to 31 Dec 2027; FREE = Wizz registration service + registered address in Huairou District, Beijing; NOT free = notarisation/legalisation, translation, government fees if any, physical office, bank account (bank decides). Compliance: no visa/residency from a company; some activities closed to foreigners; approvals not guaranteed. Offer line for the cover: "China (Beijing) company registration · free registration + address". Never name the Beijing partner office or show its contacts. CTA: wizz.com.my/blog-china-beijing-company.html + WhatsApp.
+2. **[USED 2026-12-29, Post B]** **Quick post (Post B): "What you get free when you open a company in Beijing"** – checklist slide (free: registration, Huairou registered address; you choose: your own accountant or ours; not included: notarisation, translation, bank account). Same rules as above.
 3. **Quick post (Post B): "China company FAQ"** – Can I own 100%? (yes, WFOE) · Do I need to visit China? (we confirm per case, don't promise) · Does it give me a visa? (no) · Can I use my own accountant? (yes).
+
+## Quick posts (Post B: cover + 2–4 slides + CTA; mark used with the date)
+1. FAQ: Do I need to visit the US to open an LLC? (usa.html)
+2. Myth vs fact: "A UK company gives me the right to live in the UK"
+3. Checklist: documents for a US LLC (passport, full residential address, ownership shares)
+4. Checklist: documents for a UK Ltd (uk.html)
+5. Service spotlight: registered agent and yearly report reminders (usa.html)
+6. Did you know: every foreign-owned US LLC files Form 5472 each year, even with no income
+7. FAQ: What is an EIN and why do banks and marketplaces ask for it?
+8. Myth vs fact: "Stripe approves every US LLC"
+9. Quick facts: UK company from anywhere (uk.html, from price in catalog.py)
+10. Service spotlight: attestation and apostille for company documents
+11. Checklist: what Amazon usually asks for in a seller application
+12. Did you know: a UK Ltd files a confirmation statement and accounts every year
+13. FAQ: Own brand or reseller: which questions we ask first
+14. Quick facts: Saudi investment in two stages (saudi-investment.html)
+15. Myth vs fact: "An established company guarantees a bank account"
+16. Service spotlight: marketplace onboarding, per platform (marketplaces.html)
+17. FAQ: Can two partners own one US LLC? (blog-add-partner-us-llc.html)
+18. Checklist: before you apply to Wise, Payoneer or Stripe (provider decides)
+19. Quick facts: countries we set up in (countries.html)
+20. Did you know: Delaware LLCs pay a yearly tax (usa.html)
 
 ## Backlog (take the next unused topics, then mark them used with the date)
 1. US LLC vs UK Ltd: which fits your business? (blog: blog-llc-or-ltd.html)
@@ -206,3 +243,6 @@ Failed-post check (every run, before scheduling): a carousel in ERROR on one pla
 - 2026-12-23 · Topic 30, UK VAT registration: when your Ltd needs it and what we handle (blog + carousel, Instagram light / TikTok dark cover, scheduled for 23 Dec 20:30 MYT on both + Instagram story 21:00 MYT; TikTok dark because the 21 Dec TikTok post failed in Postiz, so the last TikTok carousel is 16 Dec light)
 - 2026-12-25 · Jumaat Mubarak (Ibrahim 14:7, emerald, scheduled 25 Dec 10:00 MYT on Instagram and TikTok + Instagram story 10:30 MYT)
 - 2026-12-28 · Topic 31, Canada Starter vs Business: Business Number, GST/HST and Amazon.ca readiness (blog + carousel, Instagram light / TikTok light cover, scheduled for 28 Dec 20:30 MYT on both + Instagram story 21:00 MYT; 21 Dec TikTok post failed, not republished)
+- 2026-12-29 · A: Priority 1, China (Beijing) company: free registration + address (carousel, CTA blog-china-beijing-company.html; Instagram dark / TikTok dark, 12:30 MYT)
+- 2026-12-29 · Story: Beijing company, free registration + address (Instagram, 13:00 MYT)
+- 2026-12-29 · B: Priority 2, What you get free when you open a company in Beijing (Instagram light / TikTok light, 20:30 MYT)
