@@ -121,7 +121,7 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 ## Priority topics (owner's request, 28 Dec 2026): use these BEFORE the Backlog, then mark them used
 1. **[USED 2026-12-29, Post A]** **China (Beijing) company, free registration + free registered address** (Post A carousel; blog already published 28 Dec 2026: wizz.com.my/blog-china-beijing-company.html, so no new blog). Facts ONLY from that article: 100% foreign ownership (WFOE); no fixed minimum capital for most activities, paid in within 5 years; 5% effective CIT for small low-profit companies to 31 Dec 2027; FREE = Wizz registration service + registered address in Huairou District, Beijing; NOT free = notarisation/legalisation, translation, government fees if any, physical office, bank account (bank decides). Compliance: no visa/residency from a company; some activities closed to foreigners; approvals not guaranteed. Offer line for the cover: "China (Beijing) company registration · free registration + address". Never name the Beijing partner office or show its contacts. CTA: wizz.com.my/blog-china-beijing-company.html + WhatsApp.
 2. **[USED 2026-12-29, Post B]** **Quick post (Post B): "What you get free when you open a company in Beijing"** – checklist slide (free: registration, Huairou registered address; you choose: your own accountant or ours; not included: notarisation, translation, bank account). Same rules as above.
-3. **Quick post (Post B): "China company FAQ"** – Can I own 100%? (yes, WFOE) · Do I need to visit China? (we confirm per case, don't promise) · Does it give me a visa? (no) · Can I use my own accountant? (yes).
+3. **[USED 2026-12-30, Post B]** **Quick post (Post B): "China company FAQ"** – Can I own 100%? (yes, WFOE) · Do I need to visit China? (we confirm per case, don't promise) · Does it give me a visa? (no) · Can I use my own accountant? (yes).
 
 ## Quick posts (Post B: cover + 2–4 slides + CTA; mark used with the date)
 1. FAQ: Do I need to visit the US to open an LLC? (usa.html)
@@ -246,3 +246,6 @@ Failed-post check (every run, before scheduling): a carousel in ERROR on one pla
 - 2026-12-29 · A: Priority 1, China (Beijing) company: free registration + address (carousel, CTA blog-china-beijing-company.html; Instagram dark / TikTok dark, 12:30 MYT)
 - 2026-12-29 · Story: Beijing company, free registration + address (Instagram, 13:00 MYT)
 - 2026-12-29 · B: Priority 2, What you get free when you open a company in Beijing (Instagram light / TikTok light, 20:30 MYT)
+- 2026-12-30 · A: Topic 32, France SAS for Cdiscount sellers: what a non-EU manager should know (blog + carousel, Instagram dark / TikTok dark, 12:30 MYT)
+- 2026-12-30 · Story: France SAS for Cdiscount sellers, new blog (Instagram, 13:00 MYT)
+- 2026-12-30 · B: Priority 3, China company FAQ (Instagram light / TikTok light, 20:30 MYT)
