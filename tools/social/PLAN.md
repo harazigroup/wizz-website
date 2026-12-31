@@ -124,7 +124,7 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 3. **[USED 2026-12-30, Post B]** **Quick post (Post B): "China company FAQ"** – Can I own 100%? (yes, WFOE) · Do I need to visit China? (we confirm per case, don't promise) · Does it give me a visa? (no) · Can I use my own accountant? (yes).
 
 ## Quick posts (Post B: cover + 2–4 slides + CTA; mark used with the date)
-1. FAQ: Do I need to visit the US to open an LLC? (usa.html)
+1. **[USED 2026-12-31]** FAQ: Do I need to visit the US to open an LLC? (usa.html)
 2. Myth vs fact: "A UK company gives me the right to live in the UK"
 3. Checklist: documents for a US LLC (passport, full residential address, ownership shares)
 4. Checklist: documents for a UK Ltd (uk.html)
@@ -178,7 +178,7 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 30. UK VAT registration: when your Ltd needs it and what we handle (uk.html)
 31. Canada Starter vs Business: Business Number, GST/HST and Amazon.ca readiness
 32. France SAS for Cdiscount sellers: what a non-EU manager should know
-33. Poland sp. z o.o.: share capital and why accounting is mandatory
+33. **[USED 2026-12-31]** Poland sp. z o.o.: share capital and why accounting is mandatory
 34. Singapore company for regional trade: what you need to prepare (countries.html)
 35. Egypt company setup for foreign founders (countries.html)
 36. Preparing a strong Wise, Payoneer or Stripe application (what the provider decides)
@@ -249,3 +249,6 @@ Failed-post check (every run, before scheduling): a carousel in ERROR on one pla
 - 2026-12-30 · A: Topic 32, France SAS for Cdiscount sellers: what a non-EU manager should know (blog + carousel, Instagram dark / TikTok dark, 12:30 MYT)
 - 2026-12-30 · Story: France SAS for Cdiscount sellers, new blog (Instagram, 13:00 MYT)
 - 2026-12-30 · B: Priority 3, China company FAQ (Instagram light / TikTok light, 20:30 MYT)
+- 2026-12-31 · A: Topic 33, Poland sp. z o.o.: share capital and why accounting is mandatory (carousel, CTA packages.html; Instagram dark / TikTok dark, 12:30 MYT)
+- 2026-12-31 · Story: Poland company, the two rules to know (Instagram, 13:00 MYT)
+- 2026-12-31 · B: Quick post 1, Do I need to visit the US to open an LLC? (Instagram light / TikTok light, 20:30 MYT)
