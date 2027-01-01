@@ -125,7 +125,7 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 
 ## Quick posts (Post B: cover + 2–4 slides + CTA; mark used with the date)
 1. **[USED 2026-12-31]** FAQ: Do I need to visit the US to open an LLC? (usa.html)
-2. Myth vs fact: "A UK company gives me the right to live in the UK"
+2. **[USED 2027-01-01]** Myth vs fact: "A UK company gives me the right to live in the UK"
 3. Checklist: documents for a US LLC (passport, full residential address, ownership shares)
 4. Checklist: documents for a UK Ltd (uk.html)
 5. Service spotlight: registered agent and yearly report reminders (usa.html)
@@ -252,3 +252,6 @@ Failed-post check (every run, before scheduling): a carousel in ERROR on one pla
 - 2026-12-31 · A: Topic 33, Poland sp. z o.o.: share capital and why accounting is mandatory (carousel, CTA packages.html; Instagram dark / TikTok dark, 12:30 MYT)
 - 2026-12-31 · Story: Poland company, the two rules to know (Instagram, 13:00 MYT)
 - 2026-12-31 · B: Quick post 1, Do I need to visit the US to open an LLC? (Instagram light / TikTok light, 20:30 MYT)
+- 2027-01-01 · Jumaat Mubarak (Al-Baqarah 2:201, dusk; Instagram + TikTok 10:00 MYT, counts dark)
+- 2027-01-01 · Story: Jumaat Mubarak (Instagram, 10:30 MYT)
+- 2027-01-01 · B: Quick post 2, Myth vs fact: a UK company does not give the right to live in the UK (CTA uk.html; Instagram light / TikTok light, 20:30 MYT)
