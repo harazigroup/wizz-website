@@ -126,7 +126,7 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 ## Quick posts (Post B: cover + 2–4 slides + CTA; mark used with the date)
 1. **[USED 2026-12-31]** FAQ: Do I need to visit the US to open an LLC? (usa.html)
 2. **[USED 2027-01-01]** Myth vs fact: "A UK company gives me the right to live in the UK"
-3. Checklist: documents for a US LLC (passport, full residential address, ownership shares)
+3. **[USED 2027-01-02]** Checklist: documents for a US LLC (passport, full residential address, ownership shares)
 4. Checklist: documents for a UK Ltd (uk.html)
 5. Service spotlight: registered agent and yearly report reminders (usa.html)
 6. Did you know: every foreign-owned US LLC files Form 5472 each year, even with no income
@@ -179,7 +179,7 @@ licensed track is in `tools/social/music/` (it plays quietly under the voice).
 31. Canada Starter vs Business: Business Number, GST/HST and Amazon.ca readiness
 32. France SAS for Cdiscount sellers: what a non-EU manager should know
 33. **[USED 2026-12-31]** Poland sp. z o.o.: share capital and why accounting is mandatory
-34. Singapore company for regional trade: what you need to prepare (countries.html)
+34. **[USED 2027-01-02]** Singapore company for regional trade: what you need to prepare (countries.html)
 35. Egypt company setup for foreign founders (countries.html)
 36. Preparing a strong Wise, Payoneer or Stripe application (what the provider decides)
 37. Switching your US registered agent to Wizz: what changes and what stays the same
@@ -255,3 +255,6 @@ Failed-post check (every run, before scheduling): a carousel in ERROR on one pla
 - 2027-01-01 · Jumaat Mubarak (Al-Baqarah 2:201, dusk; Instagram + TikTok 10:00 MYT, counts dark)
 - 2027-01-01 · Story: Jumaat Mubarak (Instagram, 10:30 MYT)
 - 2027-01-01 · B: Quick post 2, Myth vs fact: a UK company does not give the right to live in the UK (CTA uk.html; Instagram light / TikTok light, 20:30 MYT)
+- 2027-01-02 · A: Topic 34, Singapore company for regional trade: setup SGD 1,315, yearly compliance, what's not included (carousel, CTA packages.html#sg; Instagram dark / TikTok dark, 12:30 MYT)
+- 2027-01-02 · Story: Singapore company setup, SGD 1,315 (Instagram, 13:00 MYT)
+- 2027-01-02 · B: Quick post 3, Checklist: documents for a US LLC (CTA usa.html; Instagram light / TikTok light, 20:30 MYT)
